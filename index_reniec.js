@@ -1,11 +1,19 @@
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
+
+// Inicialización
 const app = express();
 app.use(cors());
+
+// Puerto dinámico para Railway
+const PORT = process.env.PORT || 3001;
+
+// Endpoint
 app.get('/api/reniec/:dni', async (req, res) => {
   try {
     const { dni } = req.params;
+
     const response = await axios.get(
       `https://api.decolecta.com/v1/reniec/dni`,
       {
@@ -16,9 +24,15 @@ app.get('/api/reniec/:dni', async (req, res) => {
         }
       }
     );
+
     res.json(response.data);
   } catch (err) {
+    console.error('Error consultando la API:', err.message);
     res.status(500).json({ error: 'Error consultando la API' });
   }
 });
-app.listen(3001, () => console.log('Proxy backend en puerto 3001'));
+
+// Iniciar servidor
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en puerto ${PORT}`);
+});
