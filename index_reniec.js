@@ -19,7 +19,7 @@ app.get('/api/reniec/:dni', async (req, res) => {
       {
         params: { numero: dni },
         headers: {
-          'Authorization': 'Bearer sk_11672.tJB7XRDDqLcHnrOMFEORNnhKJQV7amwz',
+          'Authorization': 'Bearer sk_11715.andsNTlZV2e4vFe4ASgLE3rKzfXYGeW2',
           'Content-Type': 'application/json'
         }
       }
