@@ -42,12 +42,8 @@ app.get('/api/reniec/:dni', async (req, res) => {
       }
     );
 
-    console.log("Consulta RENIEC exitosa");
-
-    res.json({
-      success: true,
-      data: response.data
-    });
+    console.log("Consulta RENIEC exitosa:", response.data);
+    res.json(response.data);
 
   } catch (err) {
     console.error('Error consultando RENIEC:', err.message);
