@@ -18,12 +18,23 @@ app.post("/api/gemini", async (req, res) => {
   try {
     const { prompt } = req.body;
 
-    if (!GEMINI_API_KEY) {
-      return res.status(500).json({
+    // Validación del prompt
+    if (!prompt || typeof prompt !== 'string' || prompt.trim() === '') {
+      return res.status(400).json({
         success: false,
-        error: "API Key de Gemini no configurada"
+        error: "El campo 'prompt' es requerido y debe ser un texto válido"
       });
     }
+
+    if (!GEMINI_API_KEY) {
+      console.error("API Key de Gemini no configurada");
+      return res.status(500).json({
+        success: false,
+        error: "API Key de Gemini no configurada en el servidor"
+      });
+    }
+
+    console.log("Consultando Gemini con prompt:", prompt.substring(0, 100) + "...");
 
     const response = await axios.post(
       `${GEMINI_API_URL}?key=${GEMINI_API_KEY}`,
@@ -33,6 +44,11 @@ app.post("/api/gemini", async (req, res) => {
             parts: [{ text: prompt }]
           }
         ]
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json'
+        }
       }
     );
 
@@ -40,16 +56,36 @@ app.post("/api/gemini", async (req, res) => {
       response.data.candidates?.[0]?.content?.parts?.[0]?.text ||
       "No se recibió respuesta del modelo.";
 
+    console.log("Respuesta de Gemini recibida exitosamente");
+
     res.json({
       success: true,
       output: result
     });
 
   } catch (error) {
-    console.error("Error Gemini:", error?.response?.data || error.message);
+    console.error("Error completo de Gemini:", error?.response?.data || error.message);
+    
+    // Manejo de errores específicos
+    if (error?.response?.status === 400) {
+      return res.status(400).json({
+        success: false,
+        error: "Solicitud inválida a Gemini API",
+        details: error?.response?.data
+      });
+    }
+
+    if (error?.response?.status === 403) {
+      return res.status(403).json({
+        success: false,
+        error: "API Key de Gemini inválida o sin permisos"
+      });
+    }
+
     res.status(500).json({
       success: false,
-      error: error?.response?.data || error.message
+      error: "Error al procesar la consulta con Gemini",
+      details: error?.message
     });
   }
 });
@@ -77,10 +113,7 @@ app.get('/api/reniec/:dni', async (req, res) => {
       }
     );
 
-    res.json({
-      success: true,
-      data: response.data
-    });
+    res.json(response.data);
 
   } catch (err) {
     console.error('Error consultando RENIEC:', err.message);
@@ -98,10 +131,16 @@ app.get('/', (req, res) => {
     endpoints: {
       gemini: 'POST /api/gemini',
       reniec: 'GET /api/reniec/:dni'
+    },
+    status: {
+      gemini_configured: !!GEMINI_API_KEY,
+      reniec_configured: !!RENIEC_API_TOKEN
     }
   });
 });
 
 app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor corriendo en puerto ${PORT}`);
+  console.log(`Gemini configurado: ${!!GEMINI_API_KEY}`);
+  console.log(`RENIEC configurado: ${!!RENIEC_API_TOKEN}`);
 });
