@@ -6,7 +6,6 @@ import fs from 'fs'
 
 dotenv.config()
 
-// If dotenv didn't parse keys (e.g. .env uses ':'), do a small fallback parser.
 function loadDotEnvFallback() {
 	if (process.env.GEMINI_API_KEY) return
 	try {
@@ -22,7 +21,7 @@ function loadDotEnvFallback() {
 			}
 		})
 	} catch (e) {
-		// ignore if no .env or unreadable
+
 	}
 }
 
