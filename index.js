@@ -1,90 +1,110 @@
-import express from "express";
-import axios from "axios";
-import cors from "cors";
-import dotenv from "dotenv";
+import express from 'express'
+import cors from 'cors'
+import dotenv from 'dotenv'
+import axios from 'axios'
+import fs from 'fs'
 
-dotenv.config();
-const app = express();
-app.use(cors());
-app.use(express.json());
+dotenv.config()
 
-const PORT = process.env.PORT || 3001;
-const RENIEC_API_TOKEN = process.env.RENIEC_API_TOKEN;
+// If dotenv didn't parse keys (e.g. .env uses ':'), do a small fallback parser.
+function loadDotEnvFallback() {
+	if (process.env.GEMINI_API_KEY) return
+	try {
+		const raw = fs.readFileSync('.env', 'utf8')
+		raw.split(/\r?\n/).forEach((line) => {
+			const l = line.trim()
+			if (!l || l.startsWith('#')) return
+			const m = l.match(/^([^=:#]+)\s*[:=]\s*(.*)$/)
+			if (m) {
+				const k = m[1].trim()
+				const v = m[2].trim()
+				if (!process.env[k]) process.env[k] = v
+			}
+		})
+	} catch (e) {
+		// ignore if no .env or unreadable
+	}
+}
 
-app.get('/api/reniec/:dni', async (req, res) => {
-  try {
-    const { dni } = req.params;
+loadDotEnvFallback()
 
-    if (!dni || dni.length !== 8 || !/^\d+$/.test(dni)) {
-      return res.status(400).json({
-        success: false,
-        error: "El DNI debe contener exactamente 8 dígitos"
-      });
-    }
+const app = express()
+app.use(cors())
+app.use(express.json())
 
-    if (!RENIEC_API_TOKEN) {
-      return res.status(500).json({
-        success: false,
-        error: "Token de RENIEC no configurado"
-      });
-    }
+const PORT = process.env.PORT || 3000
+const API_KEY = process.env.GEMINI_API_KEY
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+const PROVIDER = (process.env.GEMINI_PROVIDER || (API_KEY?.startsWith('AQ.') ? 'google' : 'openai')).toLowerCase()
+const API_URL = process.env.GEMINI_API_URL || null
 
-    console.log(`Consultando DNI: ${dni}`);
+app.get('/', (req, res) => res.json({ ok: true, provider: PROVIDER }))
 
-    const response = await axios.get(
-      `https://api.decolecta.com/v1/reniec/dni`,
-      {
-        params: { numero: dni },
-        headers: {
-          'Authorization': `Bearer ${RENIEC_API_TOKEN}`,
-          'Content-Type': 'application/json'
-        }
-      }
-    );
+app.post('/query', async (req, res) => {
+	const prompt = req.body.prompt || req.query.prompt
+	const model = req.body.model || req.query.model || DEFAULT_MODEL
+	const max_tokens = req.body.max_tokens || req.body.maxTokens || 800
 
-    console.log("Consulta RENIEC exitosa:", response.data);
-    res.json(response.data);
+	if (!prompt) return res.status(400).json({ error: 'missing prompt' })
+	if (!API_KEY) return res.status(500).json({ error: 'missing GEMINI_API_KEY in environment' })
 
-  } catch (err) {
-    console.error('Error consultando RENIEC:', err.message);
-    
-    if (err.response?.status === 401 || err.response?.status === 403) {
-      return res.status(403).json({
-        success: false,
-        error: 'Token de RENIEC inválido o sin permisos'
-      });
-    }
+	try {
+		if (PROVIDER === 'google') {
+			const url = API_URL || `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+			const headers = {
+				'Content-Type': 'application/json',
+				'X-goog-api-key': API_KEY,
+			}
+			const body = {
+				contents: [
+					{
+						parts: [{ text: prompt }],
+					},
+				],
+			}
+			const resp = await axios.post(url, body, { headers })
+			const data = resp.data
+			const candidate = data?.candidates?.[0]
+			let text = ''
+			if (Array.isArray(candidate?.content)) {
+				text = candidate.content.map((item) => item?.text || '').join('')
+			} else if (candidate?.content?.parts) {
+				text = candidate.content.parts.map((item) => item?.text || '').join('')
+			} else if (typeof candidate?.content === 'string') {
+				text = candidate.content
+			} else if (candidate?.output) {
+				text = candidate.output
+			} else if (data?.output) {
+				text = data.output
+			} else if (data?.text) {
+				text = data.text
+			} else {
+				text = JSON.stringify(data)
+			}
+			return res.json({ raw: data, text })
+		}
 
-    if (err.response?.status === 404) {
-      return res.status(404).json({
-        success: false,
-        error: 'DNI no encontrado en la base de datos'
-      });
-    }
+		const url = API_URL || 'https://api.openai.com/v1/chat/completions'
+		const payload = {
+			model,
+			messages: [{ role: 'user', content: prompt }],
+			max_tokens,
+		}
+		const resp = await axios.post(url, payload, {
+			headers: {
+				'Content-Type': 'application/json',
+				Authorization: `Bearer ${API_KEY}`,
+			},
+		})
 
-    res.status(500).json({
-      success: false,
-      error: 'Error consultando la API de RENIEC',
-      details: err.message
-    });
-  }
-});
+		const data = resp.data
+		const text = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.result || JSON.stringify(data)
+		return res.json({ raw: data, text })
+	} catch (err) {
+		const status = err?.response?.status || 500
+		const data = err?.response?.data || { message: err.message }
+		return res.status(status).json({ error: 'request-failed', details: data })
+	}
+})
 
-app.get('/', (req, res) => {
-  res.json({
-    message: 'API RENIEC funcionando correctamente ✅',
-    timestamp: new Date().toISOString(),
-    endpoints: {
-      reniec: 'GET /api/reniec/:dni'
-    },
-    status: {
-      reniec_configured: !!RENIEC_API_TOKEN
-    }
-  });
-});
-
-app.listen(PORT, () => {
-  console.log(`\n🚀 Servidor RENIEC corriendo en puerto ${PORT}`);
-  console.log(`📍 URL: http://localhost:${PORT}`);
-  console.log(`🆔 RENIEC configurado: ${!!RENIEC_API_TOKEN ? '✅' : '❌'}\n`);
-});
+app.listen(PORT, () => console.log(`Server listening on port ${PORT}`))
