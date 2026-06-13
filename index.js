@@ -37,16 +37,27 @@ const API_KEY = process.env.GEMINI_API_KEY
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
 const PROVIDER = (process.env.GEMINI_PROVIDER || (API_KEY?.startsWith('AQ.') ? 'google' : 'openai')).toLowerCase()
 const API_URL = process.env.GEMINI_API_URL || null
+const SYSTEM_PROMPT = process.env.GEMINI_SYSTEM_PROMPT || 'Eres un asistente técnico que responde únicamente a preguntas relacionadas con sistemas, programación y desarrollo. Si la pregunta no encaja en ese contexto, indica que no puedes ayudar con eso.'
+const DEFAULT_MAX_TOKENS = Number(process.env.GEMINI_MAX_TOKENS || 200)
+const DEFAULT_MAX_WORDS = Number(process.env.GEMINI_MAX_WORDS || 0)
 
 app.get('/', (req, res) => res.json({ ok: true, provider: PROVIDER }))
 
 app.post('/query', async (req, res) => {
 	const prompt = req.body.prompt || req.query.prompt
 	const model = req.body.model || req.query.model || DEFAULT_MODEL
-	const max_tokens = req.body.max_tokens || req.body.maxTokens || 800
+	const max_tokens = Number(req.body.max_tokens || req.body.maxTokens || DEFAULT_MAX_TOKENS)
+	const max_words = Number(req.body.max_words || req.body.maxWords || DEFAULT_MAX_WORDS)
 
 	if (!prompt) return res.status(400).json({ error: 'missing prompt' })
 	if (!API_KEY) return res.status(500).json({ error: 'missing GEMINI_API_KEY in environment' })
+
+	const lengthInstruction = max_words > 0
+		? `Por favor, responde en no más de ${max_words} palabras.`
+		: max_tokens > 0
+		? `Por favor, mantén la respuesta concisa y usa aproximadamente ${max_tokens} tokens.`
+		: ''
+	const finalPrompt = `${SYSTEM_PROMPT}\n\n${lengthInstruction}\n\n${prompt}`.trim()
 
 	try {
 		if (PROVIDER === 'google') {
@@ -58,7 +69,7 @@ app.post('/query', async (req, res) => {
 			const body = {
 				contents: [
 					{
-						parts: [{ text: prompt }],
+						parts: [{ text: finalPrompt }],
 					},
 				],
 			}
@@ -81,13 +92,16 @@ app.post('/query', async (req, res) => {
 			} else {
 				text = JSON.stringify(data)
 			}
-			return res.json({ raw: data, text })
+			return res.json({ text })
 		}
 
 		const url = API_URL || 'https://api.openai.com/v1/chat/completions'
 		const payload = {
 			model,
-			messages: [{ role: 'user', content: prompt }],
+			messages: [
+				{ role: 'system', content: SYSTEM_PROMPT },
+				{ role: 'user', content: prompt },
+			],
 			max_tokens,
 		}
 		const resp = await axios.post(url, payload, {
@@ -98,8 +112,8 @@ app.post('/query', async (req, res) => {
 		})
 
 		const data = resp.data
-		const text = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.result || JSON.stringify(data)
-		return res.json({ raw: data, text })
+		const text = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.result || ''
+		return res.json({ text })
 	} catch (err) {
 		const status = err?.response?.status || 500
 		const data = err?.response?.data || { message: err.message }
