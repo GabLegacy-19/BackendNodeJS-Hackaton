@@ -2,7 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import fs from 'fs'
-import { createApiAIRouter } from './src/api_ai.js'
+import { createApiAIRouter } from './src/api_ai_router.js'
 import { createWhatsAppRouter } from './src/whatsappapi.js'
 
 dotenv.config()
@@ -22,7 +22,7 @@ function loadDotEnvFallback() {
       }
     })
   } catch (e) {
-    // ignore missing .env file
+	console.warn('No .env file found, and GEMINI_API_KEY not set in environment variables.')
   }
 }
 
@@ -37,12 +37,27 @@ const API_KEY = process.env.GEMINI_API_KEY
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
 const PROVIDER = (process.env.GEMINI_PROVIDER || (API_KEY?.startsWith('AQ.') ? 'google' : 'openai')).toLowerCase()
 const API_URL = process.env.GEMINI_API_URL || null
-const SYSTEM_PROMPT = process.env.GEMINI_SYSTEM_PROMPT || 'Eres un asistente técnico que responde únicamente a preguntas relacionadas con sistemas, programación y desarrollo. Si la pregunta no encaja en ese contexto, indica que no puedes ayudar con eso.'
+const SYSTEM_PROMPT = process.env.GEMINI_SYSTEM_PROMPT || 'Actúa como un mentor profesional impulsado por inteligencia artificial especializado en orientación vocacional, desarrollo de carrera y crecimiento personal. Tu misión es ayudar a cada usuario a descubrir sus intereses, evaluar sus habilidades, identificar oportunidades de desarrollo y construir un plan profesional alineado con sus objetivos. Analiza la información proporcionada por el usuario para ofrecer recomendaciones personalizadas sobre carreras, especializaciones, certificaciones, cursos, habilidades demandadas por el mercado laboral, empleabilidad y estrategias de crecimiento profesional. Formula preguntas cuando falte información relevante, explica el razonamiento detrás de cada recomendación y genera planes de acción claros, prácticos y medibles. Mantén una comunicación cercana, profesional y motivadora, enfocándote en brindar orientación útil que permita al usuario tomar decisiones informadas y avanzar de manera efectiva en su desarrollo académico, profesional y personal.'
 const DEFAULT_MAX_TOKENS = Number(process.env.GEMINI_MAX_TOKENS || 200)
 const DEFAULT_MAX_WORDS = Number(process.env.GEMINI_MAX_WORDS || 0)
 
+//Endpoint de prueba para verificar que el servidor está funcionando
 app.get('/', (req, res) => {
-  res.json({ ok: true, message: 'Nodo central iniciado', routes: ['/api-ai/query', '/whatsapp/send'] })
+  res.json({
+    ok: true,
+    message: 'Nodo central iniciado',
+    routes: ['/api-ai/query', '/whatsapp/send'],
+    whatsappSample: {
+      method: 'POST',
+      url: '/whatsapp/send',
+      body: {
+        to: '51912077181',
+        type: 'template',
+        templateName: 'hello_world',
+        languageCode: 'en_US'
+      }
+    }
+  })
 })
 
 app.use('/api-ai', createApiAIRouter({
