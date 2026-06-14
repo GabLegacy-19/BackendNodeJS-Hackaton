@@ -47,10 +47,11 @@ export function createApiAIRouter(options = {}) {
 
   function findJsonObject(raw) {
     const trimmed = raw.trim()
+    const cleaned = trimmed.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?```\s*$/, '').trim()
     try {
-      return JSON.parse(trimmed)
+      return JSON.parse(cleaned)
     } catch (err) {
-      const match = trimmed.match(/\{[\s\S]*\}$/)
+      const match = cleaned.match(/\{[\s\S]*\}$/)
       if (match) {
         return JSON.parse(match[0])
       }
@@ -124,22 +125,65 @@ export function createApiAIRouter(options = {}) {
     return data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.result || ''
   }
 
-  async function analyzeCvText(cvText, targetRole) {
-    const truncatedText = cvText.length > 14000 ? cvText.slice(0, 14000) : cvText
-    const targetContext = targetRole ? `El candidato busca el puesto: ${targetRole}.\n` : ''
-    const prompt = `Eres un asistente experto en orientación profesional y análisis de currículums. Analiza el siguiente texto del CV y genera un JSON válido con estas propiedades:\n- score: número entre 0 y 100 indicando la compatibilidad con una vacante.\n- strengths: lista de 3 a 5 fortalezas detectadas.\n- weaknesses: lista de 3 a 5 aspectos a mejorar.\n- keywordsFound: lista de palabras clave presentes.\n- keywordsMissing: lista de palabras clave relevantes que deberían incluirse.\n- generalFeedback: retroalimentación general breve en español.\n- atsFormattedCvAdvice: consejo concreto para mejorar el CV y pasar filtros ATS.\n\n${targetContext}\nTexto del CV:\n${truncatedText}\n\nResponde SOLO con el JSON sin comentarios ni explicaciones adicionales.`
+  function extractProfileField(source, field, fallback) {
+    const val = source?.[field]
+    if (field === 'personalInfo') return (typeof val === 'object' && val !== null && !Array.isArray(val)) ? val : {}
+    return Array.isArray(val) ? val : (fallback || [])
+  }
 
-    const responseText = await callLanguageModel(prompt, model, 450)
-    const analysis = findJsonObject(responseText)
+  async function analyzeCvText(cvText, targetRole) {
+    const truncatedText = cvText.length > 20000 ? cvText.slice(0, 20000) : cvText
+    const targetContext = targetRole ? `El candidato busca el puesto: ${targetRole}.\n` : ''
+    const prompt = `Eres un asistente experto en orientación profesional y análisis de currículums. Analiza el siguiente texto del CV y genera un JSON válido con DOS secciones:
+
+1. "extractedProfile": datos estructurados extraídos del CV (deja arrays vacíos si no encuentras datos):
+   - personalInfo: { fullName, email, phone, location, linkedIn, summary }
+   - education: [{ institution, degree, field, startDate, endDate }]
+   - experience: [{ company, position, startDate, endDate, description }]
+   - skills: [string]
+   - certifications: [{ name, issuer }]
+   - languages: [{ language, level }]
+
+2. "analysis": análisis de compatibilidad:
+   - score: número entre 0 y 100
+   - strengths: lista de 3 a 5 fortalezas detectadas
+   - weaknesses: lista de 3 a 5 aspectos a mejorar
+   - keywordsFound: lista de palabras clave presentes
+   - keywordsMissing: lista de palabras clave relevantes que deberían incluirse
+   - generalFeedback: retroalimentación general breve en español
+   - atsFormattedCvAdvice: consejo concreto para mejorar el CV y pasar filtros ATS
+
+${targetContext}
+Texto del CV:
+${truncatedText}
+
+Responde SOLO con el JSON sin comentarios ni explicaciones adicionales.`
+
+    const responseText = await callLanguageModel(prompt, model, 800)
+    const parsed = findJsonObject(responseText)
+
+    const hasNewFormat = parsed.extractedProfile && parsed.analysis
+    const profile = hasNewFormat ? parsed.extractedProfile : {}
+    const analysisData = hasNewFormat ? parsed.analysis : parsed
 
     return {
-      score: Number(analysis.score) || 0,
-      strengths: Array.isArray(analysis.strengths) ? analysis.strengths : [],
-      weaknesses: Array.isArray(analysis.weaknesses) ? analysis.weaknesses : [],
-      keywordsFound: Array.isArray(analysis.keywordsFound) ? analysis.keywordsFound : [],
-      keywordsMissing: Array.isArray(analysis.keywordsMissing) ? analysis.keywordsMissing : [],
-      generalFeedback: String(analysis.generalFeedback || '').trim(),
-      atsFormattedCvAdvice: String(analysis.atsFormattedCvAdvice || '').trim(),
+      extractedProfile: {
+        personalInfo: extractProfileField(profile, 'personalInfo'),
+        education: extractProfileField(profile, 'education'),
+        experience: extractProfileField(profile, 'experience'),
+        skills: extractProfileField(profile, 'skills'),
+        certifications: extractProfileField(profile, 'certifications'),
+        languages: extractProfileField(profile, 'languages'),
+      },
+      analysis: {
+        score: Number(analysisData.score) || 0,
+        strengths: Array.isArray(analysisData.strengths) ? analysisData.strengths : [],
+        weaknesses: Array.isArray(analysisData.weaknesses) ? analysisData.weaknesses : [],
+        keywordsFound: Array.isArray(analysisData.keywordsFound) ? analysisData.keywordsFound : [],
+        keywordsMissing: Array.isArray(analysisData.keywordsMissing) ? analysisData.keywordsMissing : [],
+        generalFeedback: String(analysisData.generalFeedback || '').trim(),
+        atsFormattedCvAdvice: String(analysisData.atsFormattedCvAdvice || '').trim(),
+      },
     }
   }
 
@@ -202,7 +246,7 @@ export function createApiAIRouter(options = {}) {
       const extracted = await extractTextFromFile(req.file)
       const targetRole = String(req.body.targetRole || '')
       const studentId = String(req.body.studentId || '') || undefined
-      const analysis = await analyzeCvText(extracted.text, targetRole)
+      const { extractedProfile, analysis } = await analyzeCvText(extracted.text, targetRole)
       const cvId = randomUUID()
       const contextEntry = {
         id: cvId,
@@ -212,6 +256,7 @@ export function createApiAIRouter(options = {}) {
         targetRole,
         studentId,
         extractedText: extracted.text,
+        extractedProfile,
         analysis,
         createdAt: new Date().toISOString(),
       }
@@ -237,7 +282,7 @@ export function createApiAIRouter(options = {}) {
     try {
       const targetRole = String(req.body.targetRole || '')
       const studentId = String(req.body.studentId || '') || undefined
-      const analysis = await analyzeCvText(rawText, targetRole)
+      const { extractedProfile, analysis } = await analyzeCvText(rawText, targetRole)
       const cvId = randomUUID()
       const contextEntry = {
         id: cvId,
@@ -247,6 +292,7 @@ export function createApiAIRouter(options = {}) {
         targetRole,
         studentId,
         extractedText: rawText,
+        extractedProfile,
         analysis,
         createdAt: new Date().toISOString(),
       }
