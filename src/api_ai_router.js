@@ -129,7 +129,7 @@ export function createApiAIRouter(options = {}) {
     const targetContext = targetRole ? `El candidato busca el puesto: ${targetRole}.\n` : ''
     const prompt = `Eres un asistente experto en orientación profesional y análisis de currículums. Analiza el siguiente texto del CV y genera un JSON válido con estas propiedades:\n- score: número entre 0 y 100 indicando la compatibilidad con una vacante.\n- strengths: lista de 3 a 5 fortalezas detectadas.\n- weaknesses: lista de 3 a 5 aspectos a mejorar.\n- keywordsFound: lista de palabras clave presentes.\n- keywordsMissing: lista de palabras clave relevantes que deberían incluirse.\n- generalFeedback: retroalimentación general breve en español.\n- atsFormattedCvAdvice: consejo concreto para mejorar el CV y pasar filtros ATS.\n\n${targetContext}\nTexto del CV:\n${truncatedText}\n\nResponde SOLO con el JSON sin comentarios ni explicaciones adicionales.`
 
-    const responseText = await callLanguageModel(prompt, model, 800)
+    const responseText = await callLanguageModel(prompt, model, 1600)
     const analysis = findJsonObject(responseText)
 
     return {

@@ -38,7 +38,7 @@ const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
 const PROVIDER = (process.env.GEMINI_PROVIDER || (API_KEY?.startsWith('AQ.') ? 'google' : 'openai')).toLowerCase()
 const API_URL = process.env.GEMINI_API_URL || null
 const SYSTEM_PROMPT = process.env.GEMINI_SYSTEM_PROMPT || 'Actúa como un mentor profesional impulsado por inteligencia artificial especializado en orientación vocacional, desarrollo de carrera y crecimiento personal. Tu misión es ayudar a cada usuario a descubrir sus intereses, evaluar sus habilidades, identificar oportunidades de desarrollo y construir un plan profesional alineado con sus objetivos. Analiza la información proporcionada por el usuario para ofrecer recomendaciones personalizadas sobre carreras, especializaciones, certificaciones, cursos, habilidades demandadas por el mercado laboral, empleabilidad y estrategias de crecimiento profesional. Formula preguntas cuando falte información relevante, explica el razonamiento detrás de cada recomendación y genera planes de acción claros, prácticos y medibles. Mantén una comunicación cercana, profesional y motivadora, enfocándote en brindar orientación útil que permita al usuario tomar decisiones informadas y avanzar de manera efectiva en su desarrollo académico, profesional y personal.'
-const DEFAULT_MAX_TOKENS = Number(process.env.GEMINI_MAX_TOKENS || 800)
+const DEFAULT_MAX_TOKENS = Number(process.env.GEMINI_MAX_TOKENS || 1600)
 const DEFAULT_MAX_WORDS = Number(process.env.GEMINI_MAX_WORDS || 0)
 const DEPLOYMENT_URL = process.env.DEPLOYMENT_URL || 'https://backendnodejs-hackaton-production.up.railway.app'
 
