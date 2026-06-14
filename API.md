@@ -606,4 +606,5 @@ Tamaño máximo: **15 MB**.
 | Fecha | Cambio | Commit |
 |-------|--------|--------|
 | Jun 2026 | Prompt unificado para extraer `extractedProfile` + `analysis` en un solo llamado. Aumento de tokens 450→800 y límite de caracteres 14k→20k. | `3c061da` |
-| Jun 2026 | Fix `findJsonObject`: limpieza de markdown fences (` ```json`) y backticks simples (`` ` ``) que Gemini añade al JSON. Regex de fallback sin `$` para capturar `{...}` aunque tenga caracteres después. | `7bbbd26` |
+| Jun 2026 | Fix `findJsonObject`: limpieza de markdown fences (` ```json`) y backticks simples (`` ` ``). Regex de fallback sin `$` para capturar `{...}` aunque tenga caracteres después. | `7bbbd26` |
+| Jun 2026 | Aumento tokens de análisis CV: 800→3000. Prompt optimizado para respuestas más concisas. | `441c2fe` |

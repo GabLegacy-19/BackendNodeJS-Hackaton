@@ -138,32 +138,24 @@ export function createApiAIRouter(options = {}) {
   async function analyzeCvText(cvText, targetRole) {
     const truncatedText = cvText.length > 20000 ? cvText.slice(0, 20000) : cvText
     const targetContext = targetRole ? `El candidato busca el puesto: ${targetRole}.\n` : ''
-    const prompt = `Eres un asistente experto en orientación profesional y análisis de currículums. Analiza el siguiente texto del CV y genera un JSON válido con DOS secciones:
+    const prompt = `Eres un asistente experto en orientación profesional y análisis de currículums. Analiza el CV y genera SOLO un JSON con DOS secciones (sé conciso, usa "" para texto vacío, arrays vacíos cuando no haya datos):
 
-1. "extractedProfile": datos estructurados extraídos del CV (deja arrays vacíos si no encuentras datos):
+1. "extractedProfile":
    - personalInfo: { fullName, email, phone, location, linkedIn, summary }
    - education: [{ institution, degree, field, startDate, endDate }]
    - experience: [{ company, position, startDate, endDate, description }]
-   - skills: [string]
-   - certifications: [{ name, issuer }]
-   - languages: [{ language, level }]
+   - skills: [string], certifications: [{ name, issuer }], languages: [{ language, level }]
 
-2. "analysis": análisis de compatibilidad:
-   - score: número entre 0 y 100
-   - strengths: lista de 3 a 5 fortalezas detectadas
-   - weaknesses: lista de 3 a 5 aspectos a mejorar
-   - keywordsFound: lista de palabras clave presentes
-   - keywordsMissing: lista de palabras clave relevantes que deberían incluirse
-   - generalFeedback: retroalimentación general breve en español
-   - atsFormattedCvAdvice: consejo concreto para mejorar el CV y pasar filtros ATS
+2. "analysis":
+   - score (0-100), strengths (3-5), weaknesses (3-5), keywordsFound, keywordsMissing
+   - generalFeedback (breve, español), atsFormattedCvAdvice (concreto)
 
 ${targetContext}
-Texto del CV:
-${truncatedText}
+CV: ${truncatedText}
 
-Responde SOLO con el JSON sin comentarios ni explicaciones adicionales.`
+SOLO JSON, sin explicaciones.`
 
-    const responseText = await callLanguageModel(prompt, model, 800)
+    const responseText = await callLanguageModel(prompt, model, 3000)
     const parsed = findJsonObject(responseText)
 
     const hasNewFormat = parsed.extractedProfile && parsed.analysis
