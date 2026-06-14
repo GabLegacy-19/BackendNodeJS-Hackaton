@@ -1,6 +1,7 @@
 import express from 'express'
 import axios from 'axios'
 import multer from 'multer'
+import FormData from 'form-data'
 import pdf from 'pdf-parse'
 import mammoth from 'mammoth'
 import { randomUUID } from 'crypto'
@@ -20,6 +21,7 @@ export function createApiAIRouter(options = {}) {
 
   const router = express.Router()
   const cvContextStore = new Map()
+  const conversationContextStore = new Map()
 
   async function extractTextFromFile(file) {
     const type = file.mimetype || ''
@@ -61,6 +63,34 @@ export function createApiAIRouter(options = {}) {
       }
       throw err
     }
+  }
+
+  function detectGoogleAudioEncoding(mimeType = '') {
+    const type = String(mimeType).toLowerCase()
+    if (type.includes('wav')) return 'LINEAR16'
+    if (type.includes('mpeg') || type.includes('mp3')) return 'MP3'
+    if (type.includes('ogg')) return 'OGG_OPUS'
+    if (type.includes('webm')) return 'WEBM_OPUS'
+    if (type.includes('flac')) return 'FLAC'
+    return 'ENCODING_UNSPECIFIED'
+  }
+
+  function appendConversationMessage(conversationId, message) {
+    if (!conversationId || !message) return
+    const existing = conversationContextStore.get(conversationId) || { messages: [] }
+    existing.messages.push(message)
+    if (existing.messages.length > 20) {
+      existing.messages = existing.messages.slice(-20)
+    }
+    conversationContextStore.set(conversationId, existing)
+  }
+
+  function getConversationContextPrompt(conversationId) {
+    if (!conversationId || !conversationContextStore.has(conversationId)) return ''
+    const entry = conversationContextStore.get(conversationId)
+    const messages = Array.isArray(entry.messages) ? entry.messages : []
+    if (!messages.length) return ''
+    return `Historial de conversación anterior:\n${messages.join('\n')}\n\n`
   }
 
   async function callLanguageModel(prompt, chosenModel, max_tokens) {
@@ -193,9 +223,15 @@ SOLO JSON, sin explicaciones.`
     const max_tokens = Number(req.body.max_tokens || req.body.maxTokens || defaultMaxTokens)
     const max_words = Number(req.body.max_words || req.body.maxWords || defaultMaxWords)
     const cvId = req.body.cvId || req.query.cvId
+    const conversationId = req.body.conversationId || req.query.conversationId
 
     if (!prompt) return res.status(400).json({ error: 'missing prompt' })
     if (!apiKey) return res.status(500).json({ error: 'missing GEMINI_API_KEY in environment' })
+
+    const conversationContext = getConversationContextPrompt(conversationId)
+    if (conversationContext) {
+      prompt = `${conversationContext}${prompt}`
+    }
 
     if (cvId && cvContextStore.has(cvId)) {
       const cvContext = cvContextStore.get(cvId)
@@ -225,11 +261,86 @@ SOLO JSON, sin explicaciones.`
 
     try {
       const text = await callLanguageModel(finalPrompt, chosenModel, max_tokens)
-      return res.json({ text })
+      if (conversationId) {
+        appendConversationMessage(conversationId, `Usuario: ${prompt}`)
+        appendConversationMessage(conversationId, `Asistente: ${text}`)
+      }
+      return res.json({ text, conversationId })
     } catch (err) {
       const status = err?.response?.status || 500
       const data = err?.response?.data || { message: err.message }
       return res.status(status).json({ error: 'request-failed', details: data })
+    }
+  })
+
+  router.post('/audio/transcribe', upload.single('audio'), async (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({ error: 'missing_audio', message: 'Se requiere un archivo de audio para transcribir.' })
+    }
+    if (!apiKey) {
+      return res.status(500).json({ error: 'missing GEMINI_API_KEY in environment' })
+    }
+
+    const conversationId = req.body.conversationId || req.query.conversationId || randomUUID()
+    const language = String(req.body.language || req.body.lang || 'es-ES')
+    const audioModel = String(req.body.model || req.body.audioModel || 'whisper-1')
+
+    try {
+      let transcription = ''
+      if (provider === 'openai') {
+        const form = new FormData()
+        form.append('file', req.file.buffer, {
+          filename: req.file.originalname || 'audio',
+          contentType: req.file.mimetype || 'application/octet-stream',
+        })
+        form.append('model', audioModel)
+        if (language) {
+          form.append('language', language)
+        }
+
+        const openAiUrl = apiUrl || 'https://api.openai.com/v1/audio/transcriptions'
+        const response = await axios.post(openAiUrl, form, {
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            ...form.getHeaders(),
+          },
+        })
+        transcription = String(response.data?.text || '').trim()
+      } else if (provider === 'google') {
+        const audioContent = req.file.buffer.toString('base64')
+        const encoding = detectGoogleAudioEncoding(req.file.mimetype)
+        const speechUrl = apiUrl || `https://speech.googleapis.com/v1p1beta1/speech:recognize?key=${apiKey}`
+        const response = await axios.post(speechUrl, {
+          config: {
+            encoding,
+            languageCode: language,
+            enableAutomaticPunctuation: true,
+          },
+          audio: {
+            content: audioContent,
+          },
+        })
+        const results = response.data?.results || []
+        transcription = results
+          .map((result) => result.alternatives?.[0]?.transcript)
+          .filter(Boolean)
+          .join(' ')
+          .trim()
+      } else {
+        return res.status(400).json({ error: 'unsupported_provider', message: 'El proveedor de IA no admite transcripción de audio.' })
+      }
+
+      if (!transcription) {
+        return res.status(500).json({ error: 'transcription_failed', message: 'No se pudo obtener texto del audio.' })
+      }
+
+      appendConversationMessage(conversationId, `Audio transcrito: ${transcription}`)
+
+      return res.json({ ok: true, transcription, conversationId, fileName: req.file.originalname, mimeType: req.file.mimetype })
+    } catch (err) {
+      const status = err?.response?.status || 500
+      const data = err?.response?.data || { message: err.message }
+      return res.status(status).json({ error: 'transcription_failed', details: data })
     }
   })
 

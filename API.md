@@ -171,7 +171,52 @@ curl -X POST https://.../api-ai/query \
 
 ---
 
-### 4. Subir y analizar CV (archivo)
+### 4. Transcribir audio a texto
+
+```
+POST /api-ai/audio/transcribe
+```
+
+Envía un archivo de audio para transcripción y opcionalmente conserva el contexto de la conversación.
+
+#### Content-Type
+
+```
+multipart/form-data
+```
+
+#### Campos del formulario
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|:---------:|-------------|
+| `audio` | `file` | **Sí** | Archivo de audio a transcribir (mp3, wav, webm, ogg, flac) |
+| `conversationId` | `string` | No | Id de conversación para conservar el historial entre audio y texto |
+| `language` | `string` | No | Código de idioma para la transcripción (ej: `es-ES`, `en-US`) |
+| `model` | `string` | No | Modelo de transcripción (ej: `whisper-1` para OpenAI) |
+
+**Response `200`:**
+
+```json
+{
+  "ok": true,
+  "transcription": "Texto transcrito del audio...",
+  "conversationId": "uuid-de-conversacion",
+  "fileName": "voz.mp3",
+  "mimeType": "audio/mp3"
+}
+```
+
+**Errores:**
+
+| Código | HTTP | Causa |
+|--------|:----:|-------|
+| `missing_audio` | 400 | No se envió archivo en el campo `audio` |
+| `transcription_failed` | 500 | No se pudo generar la transcripción |
+| `unsupported_provider` | 400 | El proveedor actual no soporta transcripción de audio |
+
+---
+
+### 5. Subir y analizar CV (archivo)
 
 ```
 POST /api-ai/cv/upload
