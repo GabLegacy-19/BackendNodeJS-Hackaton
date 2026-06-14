@@ -598,3 +598,12 @@ El texto extraído del CV se trunca a **20,000 caracteres** antes de enviarlo a 
 - **Texto plano** (`.txt`) — `text/plain`
 
 Tamaño máximo: **15 MB**.
+
+---
+
+### Historial de cambios del backend
+
+| Fecha | Cambio | Commit |
+|-------|--------|--------|
+| Jun 2026 | Prompt unificado para extraer `extractedProfile` + `analysis` en un solo llamado. Aumento de tokens 450→800 y límite de caracteres 14k→20k. | `3c061da` |
+| Jun 2026 | Fix `findJsonObject`: limpieza de markdown fences (` ```json`) y backticks simples (`` ` ``) que Gemini añade al JSON. Regex de fallback sin `$` para capturar `{...}` aunque tenga caracteres después. | `7bbbd26` |

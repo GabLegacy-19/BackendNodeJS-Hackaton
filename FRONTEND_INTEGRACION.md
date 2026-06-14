@@ -386,7 +386,14 @@ Marquen estos pasos cuando prueben la integración real (no mock):
 
 ---
 
-## 5. Enlaces útiles
+## 5. Historial de cambios del backend
+
+| Fecha | Cambio | Commit |
+|-------|--------|--------|
+| Jun 2026 | Prompt unificado: `extractedProfile` + `analysis` en un solo llamado IA. Aumento de tokens 450→800 y límite 14k→20k. | `3c061da` |
+| Jun 2026 | Fix `findJsonObject`: limpieza de markdown fences (` ```json`) y backticks simples (`` ` ``). Regex de fallback sin `$` para capturar JSON con caracteres posteriores. | `7bbbd26` (pendiente push) |
+
+## 6. Enlaces útiles
 
 - [`API.md`](./API.md) — Documentación completa del backend
 - [`src/api_ai_router.js`](./src/api_ai_router.js) — Código del backend (análisis y extracción)
