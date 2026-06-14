@@ -47,11 +47,15 @@ export function createApiAIRouter(options = {}) {
 
   function findJsonObject(raw) {
     const trimmed = raw.trim()
-    const cleaned = trimmed.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?```\s*$/, '').trim()
+    const cleaned = trimmed
+      .replace(/^```(?:json)?\s*\n?/i, '')
+      .replace(/\n?```\s*$/, '')
+      .replace(/^`|`$/g, '')
+      .trim()
     try {
       return JSON.parse(cleaned)
     } catch (err) {
-      const match = cleaned.match(/\{[\s\S]*\}$/)
+      const match = cleaned.match(/\{[\s\S]*\}/)
       if (match) {
         return JSON.parse(match[0])
       }
