@@ -69,12 +69,9 @@ export function createApiAIRouter(options = {}) {
       }
 
       const body = {
-        contents: [
-          {
-            parts: [{ text: prompt }],
-          },
-        ],
-        maxOutputTokens: max_tokens,
+        prompt: { text: prompt },
+        max_output_tokens: max_tokens,
+        candidateCount: 1,
       }
 
       const resp = await axios.post(url, body, { headers })
