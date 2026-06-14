@@ -69,9 +69,16 @@ export function createApiAIRouter(options = {}) {
       }
 
       const body = {
-        prompt: { text: prompt },
-        max_output_tokens: max_tokens,
-        candidateCount: 1,
+        contents: [
+          {
+            parts: [
+              { text: prompt }
+            ]
+          }
+        ],
+        generationConfig: {
+          maxOutputTokens: max_tokens
+        }
       }
 
       const resp = await axios.post(url, body, { headers })
@@ -79,9 +86,7 @@ export function createApiAIRouter(options = {}) {
       const candidate = data?.candidates?.[0]
       let text = ''
 
-      if (Array.isArray(candidate?.content)) {
-        text = candidate.content.map((item) => item?.text || '').join('')
-      } else if (candidate?.content?.parts) {
+      if (Array.isArray(candidate?.content?.parts)) {
         text = candidate.content.parts.map((item) => item?.text || '').join('')
       } else if (typeof candidate?.content === 'string') {
         text = candidate.content
