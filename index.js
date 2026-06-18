@@ -2,6 +2,9 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import fs from 'fs'
+import http from 'http'
+import { WebSocketServer } from 'ws'
+import FormData from 'form-data'
 import { createApiAIRouter } from './src/api_ai_router.js'
 import { createWhatsAppRouter } from './src/whatsappapi.js'
 
@@ -74,4 +77,106 @@ app.use('/api-ai', createApiAIRouter({
 
 app.use('/whatsapp', createWhatsAppRouter())
 
-app.listen(PORT, () => console.log(`Server listening on port ${PORT}`))
+// Use an HTTP server so we can attach a WebSocket server for live audio
+const httpServer = http.createServer(app)
+
+const wss = new WebSocketServer({ server: httpServer, path: '/live' })
+
+wss.on('connection', (client, req) => {
+  const url = new URL(req.url || '', `http://${req.headers.host}`)
+  const role = url.searchParams.get('role') || 'General Candidate'
+  const conversationId = url.searchParams.get('conversationId') || undefined
+
+  let mimeType = 'audio/webm'
+  let buffers = []
+  let processTimer = null
+
+  function scheduleProcess() {
+    if (processTimer) clearTimeout(processTimer)
+    processTimer = setTimeout(processBuffer, 1200)
+  }
+
+  async function processBuffer() {
+    if (!buffers.length) return
+    const audioBuffer = Buffer.concat(buffers)
+    buffers = []
+    if (processTimer) {
+      clearTimeout(processTimer)
+      processTimer = null
+    }
+
+    try {
+      // Send to local REST transcription endpoint
+      const form = new FormData()
+      form.append('audio', audioBuffer, { filename: 'chunk.webm', contentType: mimeType })
+      if (conversationId) form.append('conversationId', conversationId)
+      form.append('language', 'es-ES')
+
+      const resp = await fetch(`http://localhost:${PORT}/api-ai/audio/transcribe`, {
+        method: 'POST',
+        headers: form.getHeaders ? form.getHeaders() : {},
+        body: form,
+      })
+
+      const json = await resp.json()
+      const transcription = json.transcription || json.text || ''
+
+      // Send transcript back to client
+      client.send(JSON.stringify({ type: 'transcript', text: transcription }))
+
+      // Ask the AI to produce the next question based on the student's answer
+      const prompt = `Eres un entrevistador que hace preguntas cortas y claras en español. El candidato respondió: "${transcription}". Formula la siguiente pregunta de seguimiento, breve y enfocada en profundizar la respuesta.`
+
+      const qResp = await fetch(`http://localhost:${PORT}/api-ai/query`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, conversationId, model: process.env.GEMINI_MODEL || 'gemini-2.5-flash' }),
+      })
+
+      const qJson = await qResp.json()
+      const question = qJson.text || qJson?.text || (typeof qJson === 'string' ? qJson : '')
+
+      client.send(JSON.stringify({ type: 'question', text: question }))
+    } catch (err) {
+      console.error('Error processing audio buffer:', err)
+      client.send(JSON.stringify({ type: 'error', message: 'transcription_failed' }))
+    }
+  }
+
+  client.on('message', (data) => {
+    try {
+      // Expect either JSON control messages or raw base64 audio chunks
+      if (typeof data === 'string') {
+        const parsed = JSON.parse(data)
+        if (parsed.type === 'meta') {
+          if (parsed.mimeType) mimeType = parsed.mimeType
+          // optionally override role/conversationId
+        }
+        return
+      }
+
+      // binary message: assume raw bytes
+      if (Buffer.isBuffer(data)) {
+        buffers.push(data)
+      } else {
+        // Some clients send base64-encoded strings as Buffer of utf8
+        const asStr = data.toString()
+        if (/^[A-Za-z0-9+/=\r\n]+$/.test(asStr)) {
+          buffers.push(Buffer.from(asStr, 'base64'))
+        }
+      }
+
+      scheduleProcess()
+    } catch (e) {
+      console.warn('Invalid WS message', e)
+    }
+  })
+
+  client.on('close', () => {
+    if (processTimer) clearTimeout(processTimer)
+    // process remaining buffer once client disconnects
+    processBuffer().catch(() => {})
+  })
+})
+
+httpServer.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))
