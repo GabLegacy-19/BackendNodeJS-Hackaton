@@ -1,0 +1,665 @@
+{
+  "translation": {
+    "nav": {
+      "inicio": "Qallariy",
+      "candidatos": "Akllasqakuna",
+      "partidos": "Partidu Pulitikukuna",
+      "reniec": "RENIEC Tapukuy",
+      "miembrosMesa": "Mesa Miembrukuna",
+      "personeros": "Personeroqkuna",
+      "tutorial": "Yachachiy"
+    },
+    "inicio": {
+      "titulo": "Sapan Akllana",
+      "fecha": "12 abril 2026",
+      "faltan": "Qhiparan:",
+      "mesesLabel": "Killakuna",
+      "diasLabel": "P'unchawkuna",
+      "horasLabel": "Horakuna",
+      "minutosLabel": "Minutukuna",
+      "partidosPoliticos": "Partidu Pulitikukuna",
+      "laOrganizacion": "Kamachiy",
+      "acercaProceso": "Ruway mana",
+      "loNuevo": "Musuq",
+      "votoDigital": "Digital Akllana",
+      "verificaMiembro": "Qhaway mesa miembruchu kanki",
+      "infoGeneral": "Sapan willakuy",
+      "enlacesRelacionados": "T'inkikuna",
+      "timelineTitle": "Kay akllana ruwaypa tiemponwan qatiy:",
+      "newsTitle": "Willakuykuna",
+      "filtrar": "QALLARIY.LLUQ'ICHIY",
+      "filtrarPor": "Lluq'ichiy kaywan:",
+      "noEventos": "Kay killapaq manam ruwanakuna kanchu filtrowan akllanasqawan.",
+      "meses": {
+        "MARZO": "PAWQAR WARAY",
+        "ABRIL": "AYRIWAY",
+        "JUNIO": "INTI RAYMI",
+        "AGOSTO": "CHAKRA YAPUY",
+        "SEPTIEMBRE": "QUYA RAYMI",
+        "OCTUBRE": "UMA RAYMI",
+        "NOVIEMBRE": "AYA MARQ'A",
+        "DICIEMBRE": "QHAPAQ RAYMI",
+        "ENERO": "QULLA RAYMI",
+        "FEBRERO": "PAWQAR"
+      },
+      "filtro": {
+        "todos": "Tukuy ruwanakuna",
+        "electoral": "Akllana ruwanakuna",
+        "plan": "Yuyaychay",
+        "mesa": "Mesa miembrukuna"
+      },
+      "eventos": {
+        "2025": {
+          "marzo": [
+            { "date": "26 Pawqar Waray", "title": "Sapan Akllana 2026man Qayay", "category": "electoral" },
+            { "date": "28 Pawqar Waray", "title": "Akllana pachakamaypa qillqaynin Diario Oficialpi", "category": "plan" }
+          ],
+          "abril": [
+            { "date": "5 Ayriway", "title": "Akllana ruwaypa willakuy kampañakuna qallariy", "category": "electoral" },
+            { "date": "12 Ayriway", "title": "Partidu pulitikukuna qillqanapaq pisi p'unchaw ROPpi", "category": "plan" },
+            { "date": "20 Ayriway", "title": "Akllana llamk'aqkunapa ñawpaq yachachikuy", "category": "mesa" }
+          ],
+          "junio": [
+            { "date": "11 Inti Raymi", "title": "Pulitiku tantanakunapa musuq kamachikuykunapa qillqay", "category": "plan" },
+            { "date": "15 Inti Raymi", "title": "Akllasqakuna qhawaqmanpaq rikuchiy", "category": "electoral" },
+            { "date": "30 Inti Raymi", "title": "DNROP Reniecman akllaqkuna padronta apachananpaq pisi p'unchaw", "category": "plan" }
+          ],
+          "agosto": [
+            { "date": "2 Chakra Yapuy", "title": "Partidu tinkuykunapa qillqaynin Sapan Akllana 2026paq", "category": "plan" },
+            { "date": "10 Chakra Yapuy", "title": "Mesa miembrukuna yachachikuna tallerkuna", "category": "mesa" },
+            { "date": "30 Chakra Yapuy", "title": "Reniec JNEman akllaqkuna padronta apachin", "category": "plan" }
+          ],
+          "septiembre": [
+            { "date": "1 Quya Raymi", "title": "Pulitiku tantanakuy akllasqakunapa rikchayninkunata willan", "category": "plan" },
+            { "date": "5 Quya Raymi", "title": "Provinciapi mesa miembrukunapa ñawpaq akllakuy", "category": "mesa" },
+            { "date": "8 Quya Raymi", "title": "DNROP Reniecman mana tinkisqa akllaqkuna padronta apachananpaq", "category": "plan" },
+            { "date": "15 Quya Raymi", "title": "Tantanakuna qhawaqmanpaq akllasqakunata rikuchinku", "category": "electoral" },
+            { "date": "16 Quya Raymi", "title": "Reniec JNEman mana tinkisqa akllaqkuna padronta apachin", "category": "plan" },
+            { "date": "20 Quya Raymi", "title": "Mesa miembrukunapa ñawpaq listakunapa qillqay", "category": "mesa" }
+          ],
+          "octubre": [
+            { "date": "5 Uma Raymi", "title": "Tukuy suyukunapi ñawpaq akllanakunapa tantanakuy", "category": "electoral" },
+            { "date": "14 Uma Raymi", "title": "Sapan Akllana 2026paq akllana padronta wichq'ay", "category": "plan" },
+            { "date": "19 Uma Raymi", "title": "Ñawpaq akllanakunapi padronkunapa allinchayninpaq pisi p'unchaw", "category": "plan" },
+            { "date": "25 Uma Raymi", "title": "Mesa miembrukuna qhipaq kaq akllaypa takyachiy", "category": "mesa" },
+            { "date": "28manta 31 Uma Raymikamal", "title": "Tantanakuna ñawpaq akllasqakunapa qillqaynin", "category": "electoral" }
+          ],
+          "noviembre": [
+            { "date": "3 Aya Marq'a", "title": "Mesa miembrukunapa mana allin kayninpa allinchaynin", "category": "mesa" },
+            { "date": "7 Aya Marq'a", "title": "ONPEman qhipaq akllasqakuna apachananpaq pisi p'unchaw", "category": "electoral" },
+            { "date": "10 Aya Marq'a", "title": "Tantanakuna qhawaqkunapa qillqaynin ñawpaq akllanapaq", "category": "mesa" },
+            { "date": "13 Aya Marq'a", "title": "JNE ONPEman ñawpaq padronta apachiy Sapan Akllana 2026paq", "category": "plan" },
+            { "date": "20 Aya Marq'a", "title": "Akllana imaymanakunapa akllana wasikunaman apachiy", "category": "mesa" },
+            { "date": "30 Aya Marq'a", "title": "Ñawpaq Akllana (Tinkisqakuna)", "category": "electoral" }
+          ],
+          "diciembre": [
+            { "date": "5 Qhapaq Raymi", "title": "Ñawpaq akllanakunapa yupayninkunapa yupaynin", "category": "electoral" },
+            { "date": "13 Qhapaq Raymi", "title": "Sapan Akllana 2026paq qhipaq padronta allinchayninpaq pisi p'unchaw", "category": "plan" },
+            { "date": "18 Qhapaq Raymi", "title": "Ñawpaq akllanakunapa qhipaq yupayninkunapa qillqay", "category": "electoral" },
+            { "date": "23 Qhapaq Raymi", "title": "Akllasqakuna listakunapa qillqayninpaq pisi p'unchaw", "category": "electoral" },
+            { "date": "24 Qhapaq Raymi", "title": "Akllana rapimanta yachachikuykunapa qillqayninpaq pisi p'unchaw", "category": "plan" },
+            { "date": "26 Qhapaq Raymimanta 15 Qulla Raymikamal", "title": "Akllana rapipi mana allin kayninpa allinchaynin", "category": "electoral" }
+          ]
+        },
+        "2026": {
+          "enero": [
+            { "date": "5 Qulla Raymi", "title": "Akllana rapipi mana allin kayninpa allinchayninpa qatiy", "category": "electoral" },
+            { "date": "15 Qulla Raymi", "title": "Mesa miembrukunapa mana allin kayninpa tukuchiy", "category": "mesa" },
+            { "date": "22 Qulla Raymi", "title": "Sapan Akllana 2026paq akllana rapipi rikchaypa qhipaq qillqay", "category": "plan" },
+            { "date": "29 Qulla Raymi", "title": "Mesa miembrukunapa sorteonin", "category": "mesa" },
+            { "date": "30 Qulla Raymimanta 11 Pawqarkamal", "title": "Mesa miembrukunapi mana allin kayninpa ruwayninpa allinchaynin", "category": "mesa" }
+          ],
+          "febrero": [
+            { "date": "5 Pawqar", "title": "Pulitiku tantanakuypa akllasqakunapa qhipaq listapa qillqay", "category": "electoral" },
+            { "date": "12 Pawqar", "title": "Akllana rapipi akllasqakunapa maypi kashankuta sorteoy", "category": "mesa" },
+            { "date": "25 Pawqar", "title": "Akllana imaymanakunapa akllana wasikunaman apachiy qallariy", "category": "mesa" }
+          ],
+          "marzo": [
+            { "date": "15 Pawqar Waray", "title": "Tukuy distritukunapi akllana imaymanakunapa apachiypa tukuchiy", "category": "mesa" },
+            { "date": "29 Pawqar Waray", "title": "Ñawpaq yachachikuy mesa miembrukunapaq Sapan Akllana 2026paq", "category": "mesa" }
+          ],
+          "abril": [
+            { "date": "2 Ayriway", "title": "Iskay kaq yachachikuy mesa miembrukunapaq", "category": "mesa" },
+            { "date": "5 Ayriway", "title": "Akllana Yupay Llika puriypi iskay kaq yachachikuy mesa miembrukunapaq", "category": "mesa" },
+            { "date": "10 Ayriway", "title": "Akllana wasikunapa qhipaq qhawariynin", "category": "mesa" },
+            { "date": "12 Ayriway", "title": "Sapan Akllana 2026", "category": "electoral" }
+          ]
+        }
+      }
+    },
+    "chatbot": {
+      "titulo": "Virtual Yanapaq",
+      "subtitulo": "Sapa kuti yanapanaykipaq kani",
+      "mensajeBienvenida": "¡Napaykullayki! Ñuqaqa kani virtual yanapaq Perú 2026 akllanapaq. ¿Imaynataq yanapasqayki?",
+      "placeholder": "Qillqay willakuyniykita...",
+      "verCandidatos": "Akllasqakunata qhaway",
+      "verPartidos": "Partidu pulitikukunata qhaway",
+      "consultarReniec": "RENIEC tapukuy",
+      "cronograma": "Akllana pachakamaypi",
+      "notificaciones": {
+        "ayuda": "¿Yanapakuyta munankichu?",
+        "disponible": "Kaypi kani yanapanaykipaq 😊",
+        "pregunta": "¿Akllanakunamanta tapukuyniykichu kan?",
+        "guiar": "Pusasqayki plataformapi",
+        "candidatos": "¿Akllasqakunamanta willakuyta maskhanki?",
+        "cronograma": "Ñuqawan akllana pachakamaypi qhaway"
+      },
+      "respuestas": {
+        "candidatos": "¡Allinmi! Pusasqayki akllasqakuna sekciónman maypichus tukuy willakuyta qhawayta atinki.",
+        "partidos": "Rikuchisqayki partidu pulitikukuna listanta Akllana 2026paq qillqasqakunata.",
+        "reniec": "Pusasqayki RENIEC tapukuy moduloman maypichus runakunapa willakuyninta qhawayta atinki.",
+        "cronogramaRespuesta": "Tukuy akllana pachakamayqa qallariy p'anqapi kachkan. Akllanakuna kanqa 12 abril 2026pi.",
+        "inicio": "Pusasqayki qallariy p'anqaman.",
+        "ayuda": "Kaykunapi yanapasqayki:",
+        "saludo": "¡Napaykullayki! ¿Imaynataq yanapasqayki?",
+        "gracias": "¡Manam imachu! ¿Wak imapipas yanapasqayki?",
+        "default": "Yanapasqayki plataformapi puriyta. ¿Imataq rurayta munankichu?",
+        "noGracias": "Mana, sulpayki",
+        "verCronograma": "Pachakamaypi qhaway"
+      }
+    },
+    "reniec": {
+          "votante": "Votaykam",
+          "miembroMesa": "Mesa Miembru",
+          "fechaVotacion": "Votay p'unchaw",
+          "pisoNumero": "° piso",
+        "informacionImportante": "Willakuy Hatun",
+        "horarioVotacion": "Votay Pacha",
+        "recomiendaTemprano": "Ñawpaq chayamuyta yachachin",
+        "documentosRequeridos": "Qillqaykuna Munasqa",
+        "dniOriginalVigente": "DNI original kachkan",
+        "noFotocopias": "Fotocopia manam atinichu",
+        "multaTitulo": "¿Manam votaytaq multa?",
+        "multaTexto": "S/. 23.00 - S/. 92.00, pobreza nivelmanta",
+      "titulo": "RENIEC Tapukuy",
+      "descripcion": "Qhaway runakunapa willakuyninta RENIEC qillqasqapi",
+      "placeholderDni": "Qillqay DNI (8 yupaykuna)",
+      "btnConsultar": "Tapukuy",
+      "consultando": "Tapukuspa...",
+      "errorDni": "DNIqa 8 yupaykunayuq kanan tiyan",
+      "resultadoTitulo": "Tapukuypa Kutichinpa",
+      "dni": "DNI",
+      "nombres": "Sutikuna",
+      "apellidoPaterno": "Yaya Sutin",
+      "apellidoMaterno": "Mama Sutin",
+      "fechaNacimiento": "Yurisqa P'unchaw",
+      "rolYFecha": "Roly Fecha",
+      "mesaVotacion": "Mesa Votaykipa",
+      "localizacion": "Localpa Tinkuykuna",
+      "colegio": "Yachay Wasi",
+      "direccion": "Kawsay Ñan",
+      "mesa": "Mesa",
+      "piso": "Piso",
+      "salon": "Salón",
+      "comoVotar": "¿Imayna Votayta? - Paso a Paso",
+      "pasos": {
+        "votante": [
+          {"titulo": "Mesa suyuykita qhaway", "descripcion": "Kay plataformapi DNIwan localniyta, mesaykita maskhay."},
+          {"titulo": "Votay localman chayamuy", "descripcion": "DNI originalniyta apamuy, temprano chayamuy."},
+          {"titulo": "Mesaykita rikuy", "descripcion": "Mesapa miembrukunaman DNIniyta qhaway."},
+          {"titulo": "Cédulaniyta chaskiy", "descripcion": "Mesa miembruqa cédulaniyta quwanki."},
+          {"titulo": "Cámara pakapi votoykita churay", "descripcion": "Munayniyta ch'uyanchay, pakaypi votoykita churay."},
+          {"titulo": "Votoykita churay", "descripcion": "Cédulaniyta doblay, ánforaman churay."}
+        ],
+        "mesa": [
+          {"titulo": "7:00 am ñawpaq chayamuy", "descripcion": "Mesa churaypaq temprano chayamuy."},
+          {"titulo": "Mesa churay", "descripcion": "Material electoral qhaway, actakunata firmay."},
+          {"titulo": "Votantekuna rikuy", "descripcion": "DNI mañay, electores listapi qhaway."},
+          {"titulo": "Cédula quway", "descripcion": "Cédulata quway, votanteta yanapay."},
+          {"titulo": "Actakunata firmay", "descripcion": "Votación tukuykuchkan actakunata firmay."},
+          {"titulo": "Material electoral quway", "descripcion": "Ánfora, actakunata ONPEman quway."}
+        ]
+      },
+      "recomendacionesTitulo": "Seguridadpaq Yachachikuna",
+      "recomendaciones": [
+        "DNI originalniyta apamuy (fotocopia manam aceptanchu).",
+        "Anticipaciónwan chayamuy filas, sasachakuykunata saqiytaq."
+        ,"Cámara pakapi electrónico dispositivokuna manam apaychu.",
+        "Personal electoralpa willakuykuna qatiy.",
+        "Localpi orden, yuyay, sumaq kawsay waqaychay.",
+        "Localpi propaganda, campaña manam atinichu.",
+        "Aglomeración saqiy, pertenencias waqaychay."
+      ],
+      "marcoLegalTitulo": "Leypa Yachachikuna",
+      "votoObligatorioTitulo": "Voto Mana Qallariy",
+      "votoObligatorioTexto": "18-70 watayuq runakuna votoyku. Qhipa facultativom." ,
+      "multasNoVotarTitulo": "Votayta Mana Ruwaspa Multa",
+      "multasNoVotarTexto": "Pobrezayki nivelmanta: S/. 23.00 - S/. 92.00",
+      "derechosElectorTitulo": "Electorpa Derechokuna",
+      "derechosElectorTexto": "Voto personal, igual, lliw, pakaypi, leywan qelqaykuchkan.",
+      "leerLey": "Ley Orgánica de Elecciones Ñawinchay"
+    },
+    "partidos": {
+      "titulo": "Partidu Pulitikukuna",
+      "descripcion": "Sapan Akllana 2026",
+      "volver": "← Kutiy listaman",
+      "informacion": "Partidupa Willakuynin",
+      "nombreCompleto": "Hunt'asqa Sutin",
+      "siglas": "Pisi Sutin",
+      "tabs": {
+        "presidencial": "Umalliq Akllasqakuna",
+        "diputados": "Diputadukuna Wasi",
+        "senadores": "Senadorakuna Wasi",
+        "parlamento": "Parlamento Andino"
+      },
+      "verCandidatoPresidencial": "Umalliq Akllasqata Qhaway",
+      "eleccionesPeru2026": "Akllana Perú 2026",
+      "noEncontrado": "Partiduqa manam tarikurqanchu",
+      "planchaPresidencial": "Umalliq Akllasqakuna",
+      "candidatosInscritos": "akllasqakuna qillqasqa",
+      "camaraDiputados": "Diputadukuna Wasi",
+      "candidatosPorCircunscripcion": "Tukuynin: {{total}} akllasqakuna circunscripciónmanta",
+      "diputadosInfo": "Diputadukuna circunscripción electoralmanta akllasqa kanku, suyunkuta rikuchinku",
+      "noDiputados": "Mana diputadukuna kanku kay partidupaq",
+      "camaraSenadores": "Senadorakuna Wasi",
+      "representantesNacionales": "Tukuynin: {{total}} llaqta rikuchiqkuna",
+      "senadoresInfo": "Senadorakuna llaqtamanta akllasqa kanku, tukuy suyuta rikuchinku",
+      "noSenadores": "Mana senadorakuna kanku kay partidupaq",
+      "parlamentoAndino": "Parlamento Andino",
+      "representantesAndinos": "Comunidad Andinapañawpaqninkuna",
+      "queEsParlamentoAndino": "¿Imatachus Parlamento Andinoqa?",
+      "descripcionParlamentoAndino": "Comunidad Andina (CAN) nisqapa rimanakuy wasinmi, Bolivia, Colombia, Ecuador, Perú, Chile (tinkisqa) suyukunamanta rikuchiqkunawan.",
+      "funciones": "Ruwanankuna",
+      "promoverIntegracion": "Andino hukllachayta kallpachanapaq",
+      "ambito": "Maypi",
+      "paisesAndinos": "Andino suyukuna",
+      "noParlamentariosAndinos": "Mana parlamentariyukuna Andino kanku kay partidupaq",
+      "infoImportante": "Yachay Ancha Allin",
+      "eleccionCedula": "Akllanakuyqa kikin cédula sufragiopiqa rurakun",
+      "periodoCincoAnios": "5 watakuna rikuchiq hina",
+      "promuevenIntegracion": "Andino hukllachayta kallpachanku",
+      "temasComercio": "Yachaykuna: ranqhay, puriy, waqaychay, kawsay",
+      "Partidos Filtros Ideologia": "Yuyay",
+      "filtros": {
+        "ideologia": "Yuyay",
+        "tamano": "Sayaynin",
+        "fundacion": "Paqarisqa",
+        "todas": "Tukuynin",
+        "izquierda": "Lluq'i",
+        "centroIzquierda": "Chawpi-Lluq'i",
+        "centro": "Chawpi",
+        "centroDerecha": "Chawpi-Paña",
+        "derecha": "Paña",
+        "todos": "Tukuynin",
+        "grande": "Hatun",
+        "mediano": "Chawpi",
+        "pequeno": "Uchuy",
+        "historico": "Ñawpa",
+        "moderno": "Kunan",
+        "nuevo": "Musuq",
+        "limpiar": "✕ Pichay filtrukunata"
+      },
+      "buscador": {
+        "placeholder": "Maskay partiduta sutimpi utaq siglasninwan...",
+        "noResultados": "Mana partidukuna tarikurqankuchu maskasqaykiwan"
+      },
+      "nombres": {
+        "accion-popular": "Ruway Llaqtap",
+        "fuerza-popular": "Kallpa Llaqtap",
+        "pte-peru": "Llank'aqkunapa Partidun PTE–Perú",
+        "ahora-nacion": "Kunan Nación",
+        "juntos-por-el-peru": "Tukuynin Perúpaq",
+        "partido-buen-gobierno": "Allin Kamachiy Partidu",
+        "alianza-para-el-progreso": "Ñawpaqman Puriypaq Tinkuy",
+        "libertad-popular": "Qhispikuy Llaqtap",
+        "partido-democrata-unido": "Huk Demócrata Partidu Perú",
+        "avanza-pais": "Ñawpaqman Suyunchis",
+        "nuevo-peru": "Musuq Perú Allin Kawsaypaq",
+        "partido-democrata-verde": "Q'umir Demócrata Partidu",
+        "batalla-peru": "Maqanakuy Perú",
+        "partido-aprista": "Aprista Partidu Peruano",
+        "partido-democratico-federal": "Federal Demócrata Partidu",
+        "fe-en-el-peru": "Iñiy Perúpi",
+        "partido-ciudadanos": "Runakuna Partidun Perúpaq",
+        "somos-peru": "Kanchis Perú Demócrata Partidu",
+        "frepap": "Chakra Llaqta Ñawpaq FIA Perúmanta",
+        "partido-civico-obras": "Cívicu Ruwanakuna Partidu",
+        "frente-esperanza": "Suyakuy Ñawpaq 2021",
+        "partido-morado": "Kulli Partidu",
+        "peru-accion": "Perú Ruway Pulitiku Partidu",
+        "peru-moderno": "Musuq Perú",
+        "pais-para-todos": "Suyu Tukuypaq Partidu",
+        "peru-primero": "Perú Ñawpaq Partidu",
+        "podemos-peru": "Atisunchis Perú",
+        "partido-patriotico": "Patriótiku Partidu Perúmanta",
+        "peruanos-unidos": "Peruanukuna Tinkisqa Qhispikunchis",
+        "primero-la-gente": "Ñawpaq Runakuna",
+        "cooperacion-popular": "Yanapanakuy Llaqtap",
+        "voces-del-pueblo": "Llaqtapa Kunkankuna",
+        "progresemos": "Ñawpaqman Puriyku",
+        "fuerza-moderna": "Kallpa Musuq",
+        "prin": "PRIN",
+        "renovacion-popular": "Musuqyachiy Llaqtap",
+        "integridad-democratica": "Hunt'a Kay Demócrata",
+        "partido-popular-cristiano": "Cristianu Llaqta Partidu",
+        "salvemos-al-peru": "Qhispichiykuna Perúta",
+        "peru-libre": "Perú Qhispikuy",
+        "partido-si-creo": "Ari Iñini Partidu",
+        "un-camino-diferente": "Huk Ñan Hukniray",
+        "unidad-y-paz": "Hukllachasqa Thak Kaypi"
+      }
+    },
+    "candidatos": {
+      "titulo": "Umalliqman Akllasqa",
+      "cargo": "Umalliqman Akllasqa kaywan",
+      "redesSociales": "Llika T'inkikuna",
+      "noEncontrado": "Mana tarikusqa akllasqapa willakuynin",
+      "resumenBancada": "Bancadapa Pisiyachisqa",
+      "partidoPolitico": "Partidu Pulitiku",
+      "elecciones2026": "Akllana 2026",
+      "propuestas": "Yuyaykuna",
+      "noticias": "Willakuykuna",
+      "actividades": "Ruwanakuna",
+      "descargarPlan": "Kamachiy Yuya uraykachay",
+      "planNoDisponible": "Yuyayqa manam kanchu",
+      "noticiasDestacadas": "Ancha Allin Willakuykuna",
+      "masNoticias": "Aswan Willakuykuna",
+      "noNoticias": "Mana willakuykuna kanku",
+      "agendaActividades": "Ruwanakunapa Agenda",
+      "noActividades": "Mana ruwanakuna programasqa kanku",
+      "ultimasNoticias": "Qhipaq Willakuykuna",
+      "actividadesPublicas": "Llaqtapa Ruwanakuna",
+      "noNoticiasRecientes": "Mana kunan willakuykuna kanku",
+      "noActividadesProgramadas": "Mana ruwanakuna programasqa kanku",
+      "agregarCalendario": "Calendarioman Yapay",
+      "planNoDisponibleAlerta": "Kamachiy Yuyayqa manam kanchu kay partidupaq",
+      "candidatoSinNombre": "Akllasqa Mana Sutiyuq",
+      "noDisponibleCorto": "Manam kanchu",
+      "cargoPresidente": "Umalliqman Akllasqa",
+      "tabs": {
+        "hojaVida": "Kawsay P'anqa",
+        "planGobierno": "Kamachiy Yuyay",
+        "trayectoria": "Nan Purisqa",
+        "noticias": "Willakuykuna",
+        "actividades": "Ruwanakuna"
+      },
+      "hojaVida": {
+        "titulo": "Kawsay P'anqa",
+        "datosPersonales": "Kikin Willakuykuna",
+        "nombreCompleto": "Hunt'asqa Sutin",
+        "dni": "DNI",
+        "fechaNacimiento": "Yurisqa P'unchaw",
+        "lugarNacimiento": "Yurisqa Cheqa",
+        "estadoCivil": "Qusa Warmi Kay",
+        "profesion": "Llamk'ay",
+        "formacionAcademica": "Yachay Wasi",
+        "experienciaLaboral": "Llamk'ay Rurasqa",
+        "idiomas": "Simikuna",
+        "logros": "Atisqakuna Yupaychasqakuna",
+        "declaracionesJuradas": "Jurasqa Willaykuna",
+        "sentenciasJudiciales": "Juzgadupa Willakuynin",
+        "noDisponible": "Mana kanchu",
+        "noInformacion": "Mana willakuy kanchu",
+        "disponiblePortalJNE": "JNE portal ukhupi kachkan",
+        "sinSentenciasVigentes": "Mana juzgado willakuykunayuq"
+      },
+      "planGobierno": {
+        "titulo": "Kamachiy Yuyay",
+        "ejesTematicos": "Hatun Imakuna",
+        "propuestas": "Hatun Yuyaykuna"
+      },
+      "trayectoria": {
+        "titulo": "Pulitika Ñan",
+        "cargosPublicos": "Llaqta Llamk'aykuna Rurasqa",
+        "partidosPrevios": "Ñawpaq Partidukuna"
+      }
+    },
+    "miembrosMesa": {
+      "titulo": "Mesa Miembrukuna",
+      "subtitulo": "Tukuy willakuy munasqayki llaqta llamk'ayniykita hunt'anaykipaq 12 abril 2026pi",
+      "tabs": {
+        "cronograma": "P'unchaw Pachakamay",
+        "instrucciones": "Yachachiy",
+        "derechos": "Derechukuna Ruwanakuna",
+        "capacitacion": "Yachachikuy"
+      },
+      "cronograma": {
+        "titulo": "Ruwanakuna Pachakamay - Akllana P'unchaw",
+        "descripcion": "12 abril 2026 - Kay yachachiywan qatiy mesa miembru hina allin llamk'anaykipaq",
+        "actividades": {
+          "llegada": "Akllana wasiykiman chayamuy",
+          "instalacion": "Akllana mesapa churay",
+          "verificacion": "Akllana materialespa qhaway",
+          "inicio": "Akllana ruwaypa qallariy",
+          "desarrollo": "Akllana p'unchawpa ruray",
+          "cierre": "Mesapa wichq'ay yupaypas akllanakunata",
+          "actas": "Actakunapa ruray kachaypas"
+        },
+        "importante": "Importante",
+        "mensajeImportante": "Yuyariy 1 hora ñawpaqta chayamuyta mana sasachakuykunapaq. Mesapa churayqa 7:00 AM nisqapi kanan tiyan."
+      },
+      "instrucciones": {
+        "titulo": "Yachachiy Sapa Llamk'ay",
+        "descripcion": "Kay yachachiykunata qatiy sapa etapa akllana ruwaypa",
+        "instalacion": {
+          "titulo": "Mesapa Churay",
+          "paso1": "Qhaway tukuy miembrukuna kachkanku",
+          "paso2": "Qhaway ánfora akllana materialeswan",
+          "paso3": "Qhaway mesaykipa padrón electoralta",
+          "paso4": "Churay cartel mesa yupayniyuqta rikukunanpaq"
+        },
+        "sufragio": {
+          "titulo": "Akllana Pachamanta",
+          "paso1": "Mañakuy DNIta akllaqmanta",
+          "paso2": "Qhaway kikinnininta padrónpi",
+          "paso3": "Quy cédula akllana",
+          "paso4": "Churay inka mana chinkakunanpaq índice rukmanta",
+          "paso5": "Churay firmayta acta akllanapi"
+        },
+        "conteo": {
+          "titulo": "Akllanakunapa Yupay",
+          "paso1": "Kichay ánforata personerokunapa ñawpaqninpi",
+          "paso2": "Yupay akllanakunata hatun kunkaykiwan",
+          "paso3": "Rakiy akllanakunata: allin, yuraq mana yupasqa",
+          "paso4": "Hunt'achiy acta electoralta",
+          "paso5": "Quy resultadokunata coordinador localman"
+        },
+        "consejos": {
+          "titulo": "Allin Yachachiy",
+          "consejo1": "Thak kay sapa pacha chiqamanta llamk'ay",
+          "consejo2": "Sichus mana yachankichu, tapukuy coordinador localwan",
+          "consejo3": "Yupaychay 100 metrokuna karumanta propaganda electoralpaq",
+          "consejo4": "Ama saqiychu celularkunata yaykuyta cámara pakapi"
+        }
+      },
+      "derechos": {
+        "titulo": "Derechoykikuna",
+        "descripcion": "Mesa miembru hina, kay derechoykikuna garantizasqa kanku:",
+        "derecho1": "Yachachikusqa kanaykipaq ONPEwanqa akllana p'unchaw ñawpaqta",
+        "derecho2": "Chaskiy mikhuy almuerzo akllana p'unchawpi",
+        "derecho3": "Mañakuy yanapakuyta policíamanta",
+        "derecho4": "Chaskiy qullqi yanapakuy llamk'ayniykimanta",
+        "derecho5": "Tarikuy constancia llamk'ayniykimanta mesa miembru hina"
+      },
+      "deberes": {
+        "titulo": "Ruwanaykikuna",
+        "descripcion": "Ruwanakuna hunt'anaykipaq kachkanku:",
+        "deber1": "Chayamuy allin pachapi akllana p'unchawpi",
+        "deber2": "Churay akllana mesata 7:00 AM nisqapi",
+        "deber3": "Waqaychay pakasqa akllana",
+        "deber4": "Churay allin kayta mesa electoralpi",
+        "deber5": "Hunt'achiy firmay actakunata electorales"
+      },
+      "compensacion": {
+        "titulo": "Qullqi Yanapakuy",
+        "mensaje": "Mesa miembru hina chaskinkiqa yanapakuyta",
+        "monto": "S/ 120.00 sulikuna",
+        "detalle": "llamk'ayniykimanta. Kayqa chaskinkipuni akllana ruwaypa qhipanpi."
+      },
+      "capacitacion": {
+        "titulo": "Yachachikuy Mesa Miembrukunapaq",
+        "descripcion": "ONPEqa qun mana qullqiyuq yachachikuyta tukuy mesa miembrukunapaq",
+        "presencial": {
+          "titulo": "Yachachikuy Kaqpi",
+          "descripcion": "Riy yachachikuy p'unchawkunaman distritoykipi. Kanqaku marzo 2026pi.",
+          "item1": "Ñawpaq p'unchaw: 29 marzo",
+          "item2": "Iskay kaq p'unchaw: 5 abril",
+          "item3": "Unaynin: 2-3 horakuna"
+        },
+        "virtual": {
+          "titulo": "Yachachikuy Virtual",
+          "descripcion": "Yaykuy cursokunamanqa internetwan wasiykimanta.",
+          "item1": "Plataforma virtual ONPE",
+          "item2": "Rikuy yachachiykunata",
+          "item3": "Material uraykachanapaq",
+          "item4": "Simuladores puriy"
+        },
+        "app": {
+          "titulo": "App Móvil",
+          "descripcion": "Uraykachay ONPE nisqa app mesa miembrukunapaq.",
+          "item1": "Yachachiy sapa llamk'ay",
+          "item2": "Hatun willaykunata",
+          "item3": "Qhaway akllana wasiykita",
+          "item4": "Material yanapakuy mana internetwan"
+        },
+        "recursos": {
+          "titulo": "Materialkuna Kachkan",
+          "manual": "Manual Mesa Miembrup",
+          "manualDesc": "Hunt'a yachachiy PDF nisqapi - Ñit'iy uraykachanapaq",
+          "videos": "Rikuy Yachachiy",
+          "videosDesc": "Video yachachiy mesa miembrukunapaq",
+          "preguntas": "Tapukuykuna Sapa Kuti",
+          "preguntasDesc": "Kutichinakuna tapukuykunaman - Ñit'iy uraykachanapaq"
+        }
+      },
+      "cta": {
+        "titulo": "¿Mesa miembruchu akllasqayki karqa?",
+        "descripcion": "Qhaway churasqaykita local akllana maypichus rinaykin",
+        "boton": "Qhaway Mesa Electoralniy"
+      }
+    },
+    "tutorial": {
+      "titulo": "Yachachiy: Imayna Plataformata Llamk'achinapaq",
+      "descripcion": "Yachay puriyta tukuy ruwanakunata electoral plataformaykipi mana sasa hinaspa usqhay",
+      "tituloVideo": "Hunt'a Yachachiy: Akllana Perú 2026",
+      "descripcionVideo": "Video yachachiy sapa llamk'ay plataformata llamk'achinapaq hinaspa tukuy yachanapaq proceso electoralmanta",
+      "errorVideo": "Video mana kachkanchu. Ama hina kaspa, qhaway tinkiykita.",
+      "seccion1": {
+        "titulo": "Hatun Puriy",
+        "descripcion": "Yachay tukuy secciones plataformamanta",
+        "paso1": "Mask'ay menu patapi sapa secciónman chayanaykipaq",
+        "paso2": "Llamk'achiy maskaq partidukunamanta usqhay tarinapaq",
+        "paso3": "T'ikray simita Español Quechua imayna munasqaykiman hina"
+      },
+      "seccion2": {
+        "titulo": "Tapukuy Akllasqakuna",
+        "descripcion": "Mask'ay akllasqakunamanta partidukunamantapas",
+        "paso1": "Riy Partidu Pulitikukuna secciónman",
+        "paso2": "Ñit'iy ima partidupipas detalles qhawanaykipaq",
+        "paso3": "Qhaway kamachiy yuyayninkunata hinaspa yuyaykunata"
+      },
+      "seccion3": {
+        "titulo": "Mesa Miembrukuna",
+        "descripcion": "Sichus churasqachu karqanki, kaypi kachkan willakuyniyki",
+        "paso1": "Qhaway pachakamay ruwanakunamanta p'unchawpi",
+        "paso2": "Ñawiriy yachachiy sapa llamk'ay",
+        "paso3": "Uraykachay manualta hinaspa yachachikuy yanapakuykunata"
+      },
+      "seccion4": {
+        "titulo": "Tapukuykuna RENIEC",
+        "descripcion": "Qhaway willakuyniyki electoral",
+        "paso1": "Yaykuchiy yupaykita DNI nisqamanta (8 yupay)",
+        "paso2": "Qhaway local mesaykitapas akllanaykimanta",
+        "paso3": "Qhaway datuykikuna allin kasqankuta"
+      },
+      "cedula": {
+        "titulo": "Akllana Rapimpi",
+        "descripcion": "Sapan Akllana 2026pi, huk akllana rapiyuq kanqa pichqa columnakunawan, sapa huknin huk akllana wakichin: umalliq formulakuna, senadorakuna llaqta nivelmanta, senadorakuna suyu nivelmanta, diputadukuna, parlamentariyu andinukunapas.",
+        "subtitulo": "Qhaway videota akllana rapimpi yachanaykipaq"
+      },
+      "faq": {
+        "titulo": "Tapukuykuna Sapa Kuti",
+        "pregunta1": "¿Imayna mask'ani huk partiduta específicota?",
+        "respuesta1": "Llamk'achiy maskaq Partidu Pulitikukuna secciónpi. Maskawaq hunt'a sutimpi utaq siglaswan partidumanta.",
+        "pregunta2": "¿Atiyman simita t'ikrayta?",
+        "respuesta2": "Arí, llamk'achiy akllaq simita patapi t'ikranapaq Español Quechua nisqakunapi.",
+        "pregunta3": "¿Imata ruwani sichus mesa miembruchu churasqa karqani?",
+        "respuesta3": "Riy 'Mesa Miembrukuna' secciónman maypichus tarikunki tukuy willakuyta, pachakamay, yanapakuykuna necesitasqaykikunatapas.",
+        "pregunta4": "¿Imayna tapukuni local akllanaypa?",
+        "respuesta4": "'Tapukuy RENIEC' secciónpi yaykuchiy DNIykita qhawanaykipaq local mesaykitapas churasqaykita."
+      }
+    },
+    "footer": {
+      "oficinaCentral": "Hatun Wasipa",
+      "direccion": "Jr. Washington 1894, Lima - Perú",
+      "horario": "Pacha: Lunes - Viernes 8:30am - 5:30pm",
+      "contacto": "Rimanakuy",
+      "telefono": "Central: (01) 417-0630",
+      "whatsapp": "WhatsApp: 955 668 683",
+      "siguenos": "Qatiwayku",
+      "portal": "Portal Electoral ONPE",
+      "derechos": "Tukuy derechokuna waqaychasqa",
+      "datosJNE": "Kay willakuykunaqa JNE ONPEmanta quykusqa kanku",
+      "enlacesRapidos": "Usqhay T'inkikuna",
+      "sobreNosotros": "Noqanchismanta",
+      "contactoLink": "Rimanakuy",
+      "terminos": "Llamk'anapaq Kamachikuykuna",
+      "privacidad": "Pakasqa Kamachikuy",
+      "fuentesOficiales": "Oficial Pukyukuna",
+      "jne": "Akllana Llaqta Juzgadonin",
+      "onpe": "Akllana Ruwaykunapa Llaqta Wasin",
+      "hechoEnPeru": "Perúpi Rurasqa",
+      "descripcion": "Oficial akllana willakuy portal. Akllasqakunata riqsiy allin akllanaykipaq."
+    },
+    "personeros": {
+      "titulo": "Personeroqkuna electorales",
+      "subtitulo": "Willakuy ancha allin personeroqkunapaq akllana ruwaypi.",
+      "tabs": {
+        "cronograma": "Pachakamay",
+        "instrucciones": "Yachachikuna",
+        "derechos": "Derechokuna, deberkuna",
+        "capacitacion": "Yachachikuy"
+      },
+      "cronograma": {
+        "titulo": "Akllana p'unchawpa pachakamaynin",
+        "llegada": "Akllana wasiman chayamuy, personeroqkuna qhaway",
+        "inicioVotacion": "Akllana qallariy",
+        "supervision": "Ruwaypa qhaway, votokuna waqaychay",
+        "cierreMesa": "Mesa tukuy, votokuna yupay",
+        "recuentoVotos": "Votokuna yupay, qhaway",
+        "firmaActas": "Actakunata firmay, qillqaykuna quway"
+      },
+      "instrucciones": {
+        "titulo": "Personeroqkunapaq yachachikuna",
+        "acreditacion": {
+          "titulo": "Qhawaykuy",
+          "paso1": "Personeroqkuna credencialniyta mesapa umalliqman qhaway.",
+          "paso2": "Acta instalacionpi chayamuyta qillqay.",
+          "paso3": "Personeroqkunapaq designasqapi tiyakuy."
+        },
+        "supervision": {
+          "titulo": "Ruwaypa qhaway, votokuna waqaychay",
+          "paso1": "Akllana ruwayta qhaway, manam ruraychu.",
+          "paso2": "Mana allin kaynin qhawaqman utaq kamachiqman willay.",
+          "paso3": "Votokuna allin yupayninta qhaway.",
+          "paso4": "Actapi willakuyta qillqayta munaspa willay."
+        },
+        "actas": {
+          "titulo": "Actakunata firmay",
+          "paso1": "Acta yupayninta qhaway firmaytaqa.",
+          "paso2": "Votokuna allin yupaynintaqa firmay.",
+          "paso3": "Acta qillqaykuna partidu representasqapaq quwayta munay."
+        }
+      },
+      "derechos": {
+        "titulo": "Personeroqkunapaq derechokuna",
+        "derecho1": "Akllana wasipi tiyakuy, tukuy p'unchawpi.",
+        "derecho2": "Akllana ruwaypa willakuyta maskhayta atinki.",
+        "derecho3": "Willakuyta actapi qillqayta munay.",
+        "derecho4": "Actakunapaq quwayta atinki."
+      },
+      "deberes": {
+        "titulo": "Personeroqkunapaq deberkuna",
+        "deber1": "Kamachikuy leyta, kamachiqpa rimayninta qhaway.",
+        "deber2": "Manam akllana ruwayta ruraychu.",
+        "deber3": "Allin kawsay, sumaq yuyay waqaychay.",
+        "deber4": "Mana allin kayninpa willay formalta ruray."
+      },
+      "capacitacion": {
+        "titulo": "Personeroqkunapaq yachachikuy",
+        "descripcion": "Personeroqkunapaq yachachikuykuna, materialkuna, kursokuna.",
+        "enlace": "ONPE yachachikuyman riy"
+      }
+    }
+  }
+}

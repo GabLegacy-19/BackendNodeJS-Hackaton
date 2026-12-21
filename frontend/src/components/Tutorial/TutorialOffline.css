@@ -1,0 +1,44 @@
+.tutorial-offline-container {
+  background: #ffffff;
+}
+
+.tutorial-offline-titulo {
+  font-weight: 700;
+}
+
+.tutorial-offline-intro {
+  font-size: 1.1rem;
+}
+
+.tutorial-offline-lista {
+  padding-left: 1.2rem;
+  font-size: 1.05rem;
+}
+
+.tutorial-offline-lista li {
+  margin-bottom: 0.6rem;
+}
+
+.tutorial-offline-aviso {
+  font-size: 0.95rem;
+}
+
+.btn-volver {
+  margin-top: 32px;
+  background: #b30227;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.btn-volver:hover {
+  background: #8a0220;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(179,2,39,0.3);
+}

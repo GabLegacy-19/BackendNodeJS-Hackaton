@@ -1,0 +1,604 @@
+{
+  "translation": {
+    "nav": {
+      "inicio": "Qalltawi",
+      "partidos": "Partidu Pulitikuxa",
+      "reniec": "Ajayu Chiqapa Jiskt'añataki",
+      "miembrosMesa": "Mesa Miembrunaka",
+      "personeros": "Personeronaka",
+      "tutorial": "Yatichäwi"
+    },
+    "inicio": {
+      "titulo": "Taqpach Ajllirinaka",
+      "fecha": "12 abril 2026",
+      "faltan": "Qhipxtasiwa:",
+      "mesesLabel": "Phaxsinaka",
+      "diasLabel": "Urunaxa",
+      "horasLabel": "Huraxa",
+      "minutosLabel": "Minutunaxa",
+      "partidosPoliticos": "Partidu Pulitikuxa",
+      "laOrganizacion": "Kamachi",
+      "acercaProceso": "Lurawinxa",
+      "loNuevo": "Machaq",
+      "votoDigital": "Digital Ajlliri",
+      "verificaMiembro": "Uñjma mesa miembru ukhamaskta",
+      "infoGeneral": "Taqpach yatiyawi",
+      "enlacesRelacionados": "Mayacht'asinaka",
+      "timelineTitle": "Aka ajlliri lurawimpi pacha qhiparu:",
+      "newsTitle": "Yatiyawinaka",
+      "filtrar": "QALLTAWI.CHHIJLLAWI",
+      "filtrarPor": "Chhijllawi akampi:",
+      "noEventos": "Aka phaxsitaki janiwa lurawinaka utjakiti ajllita chhijllawinmpi.",
+      "meses": {
+        "MARZO": "ACHUQA PACHA",
+        "ABRIL": "LLAMP'U PACHA",
+        "JUNIO": "MARAT'AQA",
+        "AGOSTO": "YAPUCHIRI",
+        "SEPTIEMBRE": "SATA QALLTA",
+        "OCTUBRE": "TAYPI SATA",
+        "NOVIEMBRE": "LAPAKA",
+        "DICIEMBRE": "JALLU QALLTA",
+        "ENERO": "CHICHU LAPAKA",
+        "FEBRERO": "ANATA PACHA"
+      },
+      "filtro": {
+        "todos": "Taqi lurawinaka",
+        "electoral": "Ajlliri lurawinaka",
+        "plan": "Amtawi",
+        "mesa": "Mesa miembrunaka"
+      },
+      "eventos": {
+        "2025": {
+          "marzo": [
+            { "date": "26 Achuqa Pacha", "title": "Taqpach Ajllirinaka 2026ru Jaw", "category": "electoral" },
+            { "date": "28 Achuqa Pacha", "title": "Ajlliri pacha qillqatampi Diario Officialxa", "category": "plan" }
+          ],
+          "abril": [
+            { "date": "5 Llamp'u Pacha", "title": "Ajlliri lurawimpi yatiyawi campañanaka qalltawi", "category": "electoral" },
+            { "date": "12 Llamp'u Pacha", "title": "Partidu pulitikuxa qillqañataki jisk'a uru ROPna", "category": "plan" },
+            { "date": "20 Llamp'u Pacha", "title": "Ajlliri irnaqirinakampi nayriri yatiqawi", "category": "mesa" }
+          ],
+          "junio": [
+            { "date": "11 Marat'aqa", "title": "Pulitiku tantachawinakampi machaq kamachinakampi qillqawi", "category": "plan" },
+            { "date": "15 Marat'aqa", "title": "Ajllitanaka uñjirinakataki uñachayawi", "category": "electoral" },
+            { "date": "30 Marat'aqa", "title": "DNROP Reniecaru ajllirinaka padronta apayañataki jisk'a uru", "category": "plan" }
+          ],
+          "agosto": [
+            { "date": "2 Yapuchiri", "title": "Partidu mayachawinakampi qillqawi Taqpach Ajlliri 2026taki", "category": "plan" },
+            { "date": "10 Yapuchiri", "title": "Mesa miembrunaka yatiqawi talleranaka", "category": "mesa" },
+            { "date": "30 Yapuchiri", "title": "Reniec JNEru ajllirinaka padronta apaya", "category": "plan" }
+          ],
+          "septiembre": [
+            { "date": "1 Sata Qallta", "title": "Pulitiku tantachawi ajllitanakampi uñnaqapanakapa yatiyawi", "category": "plan" },
+            { "date": "5 Sata Qallta", "title": "Provinciampi mesa miembrunakampi nayriri ajllañataki", "category": "mesa" },
+            { "date": "8 Sata Qallta", "title": "DNROP Reniecaru jan mayacht'ata ajllirinaka padronta apayañataki", "category": "plan" },
+            { "date": "15 Sata Qallta", "title": "Tantachawi uñjirinakataki ajllitanaka uñachayapxi", "category": "electoral" },
+            { "date": "16 Sata Qallta", "title": "Reniec JNEru jan mayacht'ata ajllirinaka padronta apaya", "category": "plan" },
+            { "date": "20 Sata Qallta", "title": "Mesa miembrunakampi nayriri listanakampi qillqawi", "category": "mesa" }
+          ],
+          "octubre": [
+            { "date": "5 Taypi Sata", "title": "Taqi suyunampi nayriri ajlliñanakampi tantachawi", "category": "electoral" },
+            { "date": "14 Taypi Sata", "title": "Taqpach Ajlliri 2026taki ajlliri padronta jist'arawi", "category": "plan" },
+            { "date": "19 Taypi Sata", "title": "Nayriri ajlliñanakampi padronaka suma lurayañataki jisk'a uru", "category": "plan" },
+            { "date": "25 Taypi Sata", "title": "Mesa miembrunaka qhipa ajllañampi takyachawi", "category": "mesa" },
+            { "date": "28manta 31 Taypi Satakama", "title": "Tantachawi nayriri ajllitanakampi qillqawi", "category": "electoral" }
+          ],
+          "noviembre": [
+            { "date": "3 Lapaka", "title": "Mesa miembrunakampi jan wali kawinakampi askichawi", "category": "mesa" },
+            { "date": "7 Lapaka", "title": "ONPEru qhipa ajllitanaka apayañataki jisk'a uru", "category": "electoral" },
+            { "date": "10 Lapaka", "title": "Tantachawi uñjirinakaraki qillqawi nayriri ajllañataki", "category": "mesa" },
+            { "date": "13 Lapaka", "title": "JNE ONPEru nayriri padronta apayawi Taqpach Ajlliri 2026taki", "category": "plan" },
+            { "date": "20 Lapaka", "title": "Ajlliri yänakampi ajlliri utanakaruki apayawi", "category": "mesa" },
+            { "date": "30 Lapaka", "title": "Nayriri Ajlliri (Mayacht'atanaka)", "category": "electoral" }
+          ],
+          "diciembre": [
+            { "date": "5 Jallu Qallta", "title": "Nayriri ajlliñanakampi jakhuñanakampi jakhuwi", "category": "electoral" },
+            { "date": "13 Jallu Qallta", "title": "Taqpach Ajlliri 2026taki qhipa padronta askichañataki jisk'a uru", "category": "plan" },
+            { "date": "18 Jallu Qallta", "title": "Nayriri ajlliñanakampi qhipa jakhuñanakampi qillqawi", "category": "electoral" },
+            { "date": "23 Jallu Qallta", "title": "Ajllitanaka listanakampi qillqañataki jisk'a uru", "category": "electoral" },
+            { "date": "24 Jallu Qallta", "title": "Ajlliri qillqatamanta yatichäwinakaraki qillqañataki jisk'a uru", "category": "plan" },
+            { "date": "26 Jallu Qalltamanta 15 Chichu Lapakakama", "title": "Ajlliri qillqatampi jan wali kawinakampi askichawi", "category": "electoral" }
+          ]
+        },
+        "2026": {
+          "enero": [
+            { "date": "5 Chichu Lapaka", "title": "Ajlliri qillqatampi jan wali kawinakampi askichawimpi sarantañataki", "category": "electoral" },
+            { "date": "15 Chichu Lapaka", "title": "Mesa miembrunakampi jan wali kawinakampi tukuyawi", "category": "mesa" },
+            { "date": "22 Chichu Lapaka", "title": "Taqpach Ajlliri 2026taki ajlliri qillqatampi uñnaqapampi qhipa qillqawi", "category": "plan" },
+            { "date": "29 Chichu Lapaka", "title": "Mesa miembrunakampi sorteyo", "category": "mesa" },
+            { "date": "30 Chichu Lapakamanta 11 Anata Pachakama", "title": "Mesa miembrunakampi jan wali kawinakampi lurañampi askichawi", "category": "mesa" }
+          ],
+          "febrero": [
+            { "date": "5 Anata Pacha", "title": "Pulitiku tantachawimpi ajllitanakampi qhipa listampi qillqawi", "category": "electoral" },
+            { "date": "12 Anata Pacha", "title": "Ajlliri qillqatampi ajllitanakampi kawkïnsa utjaskanxa sorteoya", "category": "mesa" },
+            { "date": "25 Anata Pacha", "title": "Ajlliri yänakampi ajlliri utanakaruki apayawi qalltawi", "category": "mesa" }
+          ],
+          "marzo": [
+            { "date": "15 Achuqa Pacha", "title": "Taqi distritunampi ajlliri yänakampi apayawimpi tukuyawi", "category": "mesa" },
+            { "date": "29 Achuqa Pacha", "title": "Nayriri yatiqawi mesa miembrunakampataki Taqpach Ajlliri 2026taki", "category": "mesa" }
+          ],
+          "abril": [
+            { "date": "2 Llamp'u Pacha", "title": "Payïri yatiqawi mesa miembrunakampataki", "category": "mesa" },
+            { "date": "5 Llamp'u Pacha", "title": "Ajlliri Jakhuwi Sistema sarantayañatampi payïri yatiqawi mesa miembrunakampataki", "category": "mesa" },
+            { "date": "10 Llamp'u Pacha", "title": "Ajlliri utanakampi qhipa uñjasiñapa", "category": "mesa" },
+            { "date": "12 Llamp'u Pacha", "title": "Taqpach Ajlliri 2026", "category": "electoral" }
+          ]
+        }
+      }
+    },
+    "chatbot": {
+      "titulo": "Virtual Yanapa",
+      "subtitulo": "Sapa kutixa yanapt'añataki",
+      "mensajeBienvenida": "¡Kusisitaw juttama! Nayaxa virtual yanapiriwa Perú 2026 ajlliñataki. ¿Kunjamsa yanapt'añama?",
+      "placeholder": "Qillqantma yatiyanima...",
+      "verCandidatos": "Ajllitanakaru uñjasiña",
+      "verPartidos": "Partidu pulitikuxaru uñjasiña",
+      "consultarReniec": "RENIEC jiskt'aña",
+      "cronograma": "Ajlliri pacha",
+      "notificaciones": {
+        "ayuda": "¿Yanapat munaskta?",
+        "disponible": "Akankwa yanapt'añataki 😊",
+        "pregunta": "¿Ajllirinakata jiskt'awimaxa utji?",
+        "guiar": "Irpt'asma plataformaru",
+        "candidatos": "¿Ajllitanakampi yatiyawi thaqhaskta?",
+        "cronograma": "Nayampi ajlliri pacha uñjasma"
+      },
+      "respuestas": {
+        "candidatos": "¡Walikiwa! Irpt'asma ajllitanaka lurañaru kawkhitix taqi yatiyawi uñjañaxa.",
+        "partidos": "Uñacht'ayasma partidu pulitikuxa listaxa Ajlliri 2026taki qillqatanaka.",
+        "reniec": "Irpt'asma RENIEC jiskt'awi moduloru kawkhitix jaqinakampi yatiyawi uñjañaxa.",
+        "cronogramaRespuesta": "Taqi ajlliri pachaxa qalltawi laphinxa utji. Ajllirinakax utjaniwa 12 abril 2026na.",
+        "inicio": "Irpt'asma qalltawi laphiru.",
+        "ayuda": "Akanakana yanapt'asma:",
+        "saludo": "¡Kusisitaw juttama! ¿Kunjamsa yanapt'añama?",
+        "gracias": "¡Janïwa kuna! ¿Yaqha kunarusa yanapt'añama?",
+        "default": "Yanapt'asma plataformana sarañataki. ¿Kunsa lurañ munaskta?",
+        "noGracias": "Janiwa, yuspajaraki",
+        "verCronograma": "Pacha uñjasma"
+      }
+    },
+    "reniec": {
+          "votante": "Ajlliri",
+          "miembroMesa": "Mesa Miembru",
+          "fechaVotacion": "Ajlliri uruwa",
+          "pisoNumero": "° piso",
+        "informacionImportante": "Yatiyawi Wakiskiri",
+        "horarioVotacion": "Ajlliri Pacha",
+        "recomiendaTemprano": "Nayraqata puriña wakiskiri",
+        "documentosRequeridos": "Qillqatanaka Munasi",
+        "dniOriginalVigente": "DNI original utji",
+        "noFotocopias": "Fotocopia janiwa katuqiti",
+        "multaTitulo": "¿Jan ajllirisa multa?",
+        "multaTexto": "S/. 23.00 - S/. 92.00, pobreza nivelapata",
+      "titulo": "Kawki ajllirinipxa jiskt'aña",
+      "descripcion": "Uñjma jaqinakampi yatiyawi RENIEC qillqatanxa",
+      "placeholderDni": "Qillqantma DNI (8 jakhunaka)",
+      "btnConsultar": "Jiskt'aña",
+      "consultando": "Jiskt'añana...",
+      "errorDni": "DNIxa 8 jakhuniwa kanakapa",
+      "resultadoTitulo": "Jiskt'awimpi Kutichañapa",
+      "dni": "DNI",
+      "nombres": "Sutinakapa",
+      "apellidoPaterno": "Awkimpi Sutipa",
+      "apellidoMaterno": "Taykampi Sutipa",
+      "fechaNacimiento": "Yuriña Uru",
+      "rolYFecha": "Roly Uru",
+      "mesaVotacion": "Mesa Ajlliri",
+      "localizacion": "Uta Uñjaña",
+      "colegio": "Yatiqawi Uta",
+      "direccion": "Thakhi",
+      "mesa": "Mesa",
+      "piso": "Piso",
+      "salon": "Salón",
+      "comoVotar": "¿Kunjamsa Ajlliri? - Paso a Paso",
+      "pasos": {
+        "votante": [
+          {"titulo": "Mesa jikxataña", "descripcion": "Aka plataforma ukana DNI apnaqasa localampi, mesampi thaqhaña."},
+          {"titulo": "Ajlliri utaru puriña", "descripcion": "DNI original apnaqasa, wakiskiri puriña."},
+          {"titulo": "Mesa uñjaña", "descripcion": "Mesa miembrunakaru DNI uñachayaña."},
+          {"titulo": "Cédula katuña", "descripcion": "Mesa miembruxa cédula katuqani."},
+          {"titulo": "Cámara ukana ajlliri markaña", "descripcion": "Munasiñama qhana, imaña ukana ajlliri markaña."},
+          {"titulo": "Ajlliri churayaña", "descripcion": "Cédula p'iqtayaña, ánforaru churayaña."}
+        ],
+        "mesa": [
+          {"titulo": "7:00 am nayraqata puriña", "descripcion": "Mesa churayañataki wakiskiri puriña."},
+          {"titulo": "Mesa churayaña", "descripcion": "Material electoral uñjaña, actanakampi firmayaña."},
+          {"titulo": "Ajllirinaka uñjaña", "descripcion": "DNI mayiña, electores listampi uñjaña."},
+          {"titulo": "Cédula katuña", "descripcion": "Cédula katuña, ajlliriru yanapaña."},
+          {"titulo": "Actanakampi firmayaña", "descripcion": "Ajlliri tukuykuchani actanakampi firmayaña."},
+          {"titulo": "Material electoral katuña", "descripcion": "Ánfora, actanakampi ONPEru apaña."}
+        ]
+      },
+      "recomendacionesTitulo": "Seguridad Yatichäwi",
+      "recomendaciones": [
+        "DNI original apnaqaña (fotocopia janiwa katuqiti).",
+        "Wakiskiri puriña filas, ch'amampi jan puriña.",
+        "Cámara ukana electrónico dispositivo jani apnaqañamti.",
+        "Personal electoral yatichäwinaka arkaña.",
+        "Localana suma, yatiqaña, suma sarnaqaña.",
+        "Localana propaganda, campaña janiwa katuqiti.",
+        "Aglomeración janiwa, pertenencias arkaña."
+      ],
+      "marcoLegalTitulo": "Ley Yatichäwi",
+      "votoObligatorioTitulo": "Ajlliri Wakiskiri",
+      "votoObligatorioTexto": "18-70 marani jaqinaka ajllirinaka. Qhipa facultativo.",
+      "multasNoVotarTitulo": "Ajlliri Jan Lurasa Multa",
+      "multasNoVotarTexto": "Pobreza nivelapata: S/. 23.00 - S/. 92.00",
+      "derechosElectorTitulo": "Elector Derechunaka",
+      "derechosElectorTexto": "Ajlliri personal, igual, jani chhaqta, leyampi arkaña.",
+      "leerLey": "Ley Orgánica de Elecciones Uñjaña"
+    },
+    "partidos": {
+      "titulo": "Partidu Pulitikuxa",
+      "descripcion": "Taqpach Ajlliri 2026",
+      "volver": "← Kutt'añani listaru",
+      "informacion": "Partidumpi Yatiyawi",
+      "nombreCompleto": "Phuqhat Sutipa",
+      "siglas": "Jisk'a Sutipa",
+      "tabs": {
+        "presidencial": "Apukaki Ajllitanaka",
+        "diputados": "Diputadunaka Uta",
+        "senadores": "Senadoranaka Uta",
+        "parlamento": "Parlamento Andino"
+      },
+      "verCandidatoPresidencial": "Apukaki Ajllita Uñjasiña",
+      "eleccionesPeru2026": "Ajlliri Perú 2026",
+      "noEncontrado": "Partiduxa janiwa jikxatakiti",
+      "planchaPresidencial": "Apukaki Ajllitanaka",
+      "candidatosInscritos": "ajllitanaka qillqatanaka",
+      "camaraDiputados": "Diputadunaka Uta",
+      "candidatosPorCircunscripcion": "Taqpacha: {{total}} ajllitanaka circunscripciónmanta",
+      "diputadosInfo": "Diputadunaka circunscripción electoralmanta ajllitawa, suyuparux ukt'ayapxi",
+      "noDiputados": "Janiwa diputadunaka utjakiti aka partidutaki",
+      "camaraSenadores": "Senadoranaka Uta",
+      "representantesNacionales": "Taqpacha: {{total}} ayllu ukt'ayirinaka",
+      "senadoresInfo": "Senadoranaka ayllumanta ajllitawa, taqpach suyuxa ukt'ayapxi",
+      "noSenadores": "Janiwa senadoranaka utjakiti aka partidutaki",
+      "parlamentoAndino": "Parlamento Andino",
+      "representantesAndinos": "Comunidad Andinampi ukt'ayirinaka",
+      "queEsParlamentoAndino": "¿Kunsa Parlamento Andino ukaxa?",
+      "descripcionParlamentoAndino": "Comunidad Andina (CAN) ukampi aruskipawi utawa, Bolivia, Colombia, Ecuador, Perú, Chile (mayacht'ata) suyunakampi ukt'ayirinakaxa.",
+      "funciones": "Lurawinaka",
+      "promoverIntegracion": "Andino mayacht'awi ch'amanchasiñataki",
+      "ambito": "Kawki",
+      "paisesAndinos": "Andino suyunaka",
+      "noParlamentariosAndinos": "Janiwa parlamentariyu Andino utjakiti aka partidutaki",
+      "infoImportante": "Yatiyi Wali Wakiskiri",
+      "eleccionCedula": "Ajllirixa kikpa cédula sufragiompina lurasi",
+      "periodoCincoAnios": "5 maraniwa ukt'ayiri ukhamaraki",
+      "promuevenIntegracion": "Andino mayacht'awi ch'amanchapxi",
+      "temasComercio": "Yatiyawinaka: aljasiña, saraña, arkaña, jakawi",
+      "Partidos Filtros Ideologia": "Yuyapa",
+      "filtros": {
+        "ideologia": "Yuyapa",
+        "tamano": "Jach'a",
+        "fundacion": "Yurisqa",
+        "todas": "Taqpacha",
+        "izquierda": "Ch'iqa",
+        "centroIzquierda": "Taypi-Ch'iqa",
+        "centro": "Taypi",
+        "centroDerecha": "Taypi-Kupi",
+        "derecha": "Kupi",
+        "todos": "Taqpacha",
+        "grande": "Jach'a",
+        "mediano": "Taypi",
+        "pequeno": "Jisk'a",
+        "historico": "Nayra",
+        "moderno": "Jichha",
+        "nuevo": "Machaq",
+        "limpiar": "✕ Pichsuña filtrunaka"
+      },
+      "buscador": {
+        "placeholder": "Thaqhaña partiduxa sutipampi jan ukax siglasninampikiwa...",
+        "noResultados": "Janiwa partiduxa jikxatapunixa thaqhawimampixa"
+      },
+      "nombres": {
+        "accion-popular": "Luräwi Ayllu",
+        "fuerza-popular": "Ch'ama Ayllu",
+        "pte-peru": "Irnaqirinakampi Partidu PTE–Perú",
+        "ahora-nacion": "Jichha Nación",
+        "juntos-por-el-peru": "Taqpacha Perútaki",
+        "partido-buen-gobierno": "Suma Kamachi Partidu",
+        "alianza-para-el-progreso": "Nayraru Sarañataki Mayacht'awi",
+        "libertad-popular": "Qhispiña Ayllu",
+        "partido-democrata-unido": "Maya Demócrata Partidu Perú",
+        "avanza-pais": "Nayraru Suyu",
+        "nuevo-peru": "Machaq Perú Suma Jakawipataki",
+        "partido-democrata-verde": "Ch'uxña Demócrata Partidu",
+        "batalla-peru": "Ch'axwañani Perú",
+        "partido-aprista": "Aprista Partidu Peruano",
+        "partido-democratico-federal": "Federal Demócrata Partidu",
+        "fe-en-el-peru": "Inïñawi Perúna",
+        "partido-ciudadanos": "Jaqinaka Partidu Perútaki",
+        "somos-peru": "Nanakawa Perú Demócrata Partidu",
+        "frepap": "Yapucha Ayllu Nayrïri FIA Perúmanta",
+        "partido-civico-obras": "Cívicu Lurawinaka Partidu",
+        "frente-esperanza": "Suyt'añani Nayrïri 2021",
+        "partido-morado": "K'isa Partidu",
+        "peru-accion": "Perú Luraña Pulitiku Partidu",
+        "peru-moderno": "Machaq Perú",
+        "pais-para-todos": "Suyu Taqpacharutaki Partidu",
+        "peru-primero": "Perú Nayrïri Partidu",
+        "podemos-peru": "Yatiqtanwa Perú",
+        "partido-patriotico": "Patrióticu Partidu Perúmanta",
+        "peruanos-unidos": "Peruanunaka Tantachata Qhispiñanakawa",
+        "primero-la-gente": "Nayrïri Jaqinaka",
+        "cooperacion-popular": "Yanapt'asiña Ayllu",
+        "voces-del-pueblo": "Ayllumpi Arunaxa",
+        "progresemos": "Nayraru Sarnaqañani",
+        "fuerza-moderna": "Ch'ama Machaq",
+        "prin": "PRIN",
+        "renovacion-popular": "Machaqaña Ayllu",
+        "integridad-democratica": "Phuqhata Kawi Demócrata",
+        "partido-popular-cristiano": "Cristianu Ayllu Partidu",
+        "salvemos-al-peru": "Qhispiyapxañani Perúru",
+        "peru-libre": "Perú Qhispiña",
+        "partido-si-creo": "Jisa Inïtwa Partidu",
+        "un-camino-diferente": "Maya Thakhi Mayjt'ita",
+        "unidad-y-paz": "Mayacht'ata Jan Ch'axwañampi"
+      }
+    },
+    "candidatos": {
+      "titulo": "Apukakiru Ajllita",
+      "cargo": "Apukakiru Ajllita akanxa",
+      "redesSociales": "Lika Mayacht'asinaka",
+      "noEncontrado": "Janiwa jikxatakiti ajllitampi yatiyawi",
+      "resumenBancada": "Bancadampi Jisk'achata",
+      "partidoPolitico": "Partidu Pulitiku",
+      "elecciones2026": "Ajlliri 2026",
+      "propuestas": "Yuyarinaka",
+      "noticias": "Yatiyawinaka",
+      "actividades": "Lurawinaka",
+      "descargarPlan": "Kamachi Yuya apaqama",
+      "planNoDisponible": "Yuyax janiwa utjakiti",
+      "noticiasDestacadas": "Wali Suma Yatiyawinaka",
+      "masNoticias": "Juk'a Yatiyawinaka",
+      "noNoticias": "Janiwa yatiyawinaka utjakiti",
+      "agendaActividades": "Lurawinakampi Agenda",
+      "noActividades": "Janiwa lurawinaka programata utjakiti",
+      "ultimasNoticias": "Qhipa Yatiyawinaka",
+      "actividadesPublicas": "Ayllumpi Lurawinaka",
+      "noNoticiasRecientes": "Janiwa jichha yatiyawinaka utjakiti",
+      "noActividadesProgramadas": "Janiwa lurawinaka programata utjakiti",
+      "agregarCalendario": "Calendarioru Yapxataña",
+      "planNoDisponibleAlerta": "Kamachi Yuyax janiwa utjakiti aka partidutaki",
+      "candidatoSinNombre": "Ajllita Jani Sutinisa",
+      "noDisponibleCorto": "Janiwa utjakiti",
+      "cargoPresidente": "Apukakiru Ajllita",
+      "tabs": {
+        "hojaVida": "Jakawi Laphipa",
+        "planGobierno": "Kamachi Yuyapa",
+        "trayectoria": "Thakhi Sarta",
+        "noticias": "Yatiyawinaka",
+        "actividades": "Lurawinaka"
+      },
+      "hojaVida": {
+        "titulo": "Jakawi Laphipa",
+        "datosPersonales": "Kikin Yatiyawinakapa",
+        "nombreCompleto": "Phuqhat Sutipa",
+        "dni": "DNI",
+        "fechaNacimiento": "Yuriña Uru",
+        "lugarNacimiento": "Yuriña Chiqapa",
+        "estadoCivil": "Chacha Warmi Kawi",
+        "profesion": "Irnaqäwi",
+        "formacionAcademica": "Yatiqa Uta",
+        "experienciaLaboral": "Irnaqäwi Lurañani",
+        "idiomas": "Arunakapa",
+        "logros": "Atiptawinaka Yupaychasiwinakampi",
+        "declaracionesJuradas": "Jurasita Yatiyawinaka",
+        "sentenciasJudiciales": "Juzgadumpi Yatiyawi",
+        "noDisponible": "Janiwa utjakiti",
+        "noInformacion": "Janiwa yatiyawi utjakiti",
+        "disponiblePortalJNE": "JNE portal ukana utji",
+        "sinSentenciasVigentes": "Janiwa juzgado yatiyawinaka utjakiti"
+      },
+      "planGobierno": {
+        "titulo": "Kamachi Yuyapa",
+        "ejesTematicos": "Jach'a Imanakasa",
+        "propuestas": "Jach'a Yuyarinakapa"
+      },
+      "trayectoria": {
+        "titulo": "Pulitika Thakhi",
+        "cargosPublicos": "Ayllu Irnaqäwinaka Lurañani",
+        "partidosPrevios": "Nayrïri Partiduxa"
+      }
+    },
+    "miembrosMesa": {
+      "titulo": "Mesa Miembrunaka",
+      "subtitulo": "Taqi yatiyawi munasma ayllu irnaqawimaxa phuqhañataki 12 abril 2026na",
+      "tabs": {
+        "cronograma": "Urumpi Pacha",
+        "instrucciones": "Yatichäwi",
+        "derechos": "Derechunaxa Lurawinakampi",
+        "capacitacion": "Yatiqäwi"
+      },
+      "cronograma": {
+        "titulo": "Lurawinakampi Pacha - Ajlliri Uru",
+        "descripcion": "12 abril 2026 - Aka yatichäwimpi qatiqma mesa miembru ukhamaraki suma irnaqañataki",
+        "actividades": {
+          "llegada": "Ajlliri utamaru puriña",
+          "instalacion": "Ajlliri mesampi churawi",
+          "verificacion": "Ajlliri materialespa uñjaña",
+          "inicio": "Ajlliri lurawinmpi qalltawi",
+          "desarrollo": "Ajlliri urumpi luraña",
+          "cierre": "Mesampi jist'araña jakhunakampisa ajllirinakaxa",
+          "actas": "Actanakampi luraña apanipampisa"
+        },
+        "importante": "Wakiskiri",
+        "mensajeImportante": "Amtasma 1 hura nayraru puriña jani ch'amampi lurañataki. Mesampi churawixa 7:00 AM nisqapina kanapawa."
+      },
+      "instrucciones": {
+        "titulo": "Yatichäwi Sapa Luraña",
+        "descripcion": "Aka yatichäwinakaru qatiqma sapa etapa ajlliri lurawinxa",
+        "instalacion": {
+          "titulo": "Mesampi Churawi",
+          "paso1": "Uñjma taqpach miembrunaka utjapxi",
+          "paso2": "Uñjma ánfora ajlliri materialesnampisa",
+          "paso3": "Uñjma mesamana padrón electorala",
+          "paso4": "Churma cartel mesa jakhunipampi uñjañataki"
+        },
+        "sufragio": {
+          "titulo": "Ajlliri Pachana",
+          "paso1": "Mayitma DNIxa ajllirinmanta",
+          "paso2": "Uñjma kikinnipa padrónna",
+          "paso3": "Chuma cédula ajlliri",
+          "paso4": "Churma tinta jani chhaqtayañataki índice ampara",
+          "paso5": "Churma firmaxa acta ajllirina"
+        },
+        "conteo": {
+          "titulo": "Ajllirinakampi Jakhuthapiña",
+          "paso1": "Jist'arma ánforaru personeros nayraqatanxa",
+          "paso2": "Jakhuñma ajllirinaka jach'a arumatampi",
+          "paso3": "T'aqama ajllirinaka: suma, janq'u jani jakhuñata",
+          "paso4": "Phuqhachma acta electorala",
+          "paso5": "Chuma resultadoxa coordinador localaru"
+        },
+        "consejos": {
+          "titulo": "Suma Yatichäwi",
+          "consejo1": "Jan ch'amampi kasiña sapa pacha chiqampi irnaqasa",
+          "consejo2": "Ukhamaxa jani yatisksti, jiskt'ma coordinador localampi",
+          "consejo3": "Yupaycha 100 metruxa karunaka propaganda electoraltaki",
+          "consejo4": "Ama saqiychu celularnaxa mantañataki cámara imanxa"
+        }
+      },
+      "derechos": {
+        "titulo": "Derechunakama",
+        "descripcion": "Mesa miembru ukhamaraki, aka derechunakama garantizasawa utji:",
+        "derecho1": "Yatiqañataki ONPEmpisa ajlliri uru nayraqata",
+        "derecho2": "Katuqaña manq'awi almuerzo ajlliri uruna",
+        "derecho3": "Mayitaña yanapäwi polisïamanta",
+        "derecho4": "Katuqaña qullqi yanapäwi irnaqawimatampi",
+        "derecho5": "Jikxataña constancia irnaqawimata mesa miembru ukhamaraki"
+      },
+      "deberes": {
+        "titulo": "Lurawinakama",
+        "descripcion": "Lurawinaka phuqhañama kanawa:",
+        "deber1": "Puriña suma pachana ajlliri uruna",
+        "deber2": "Churma ajlliri mesaxa 7:00 AM nisqapina",
+        "deber3": "Imaña imanxata ajlliri",
+        "deber4": "Churma suma kasiña mesa electoralna",
+        "deber5": "Phuqhachma firmay actanakaxa electorales"
+      },
+      "compensacion": {
+        "titulo": "Qullqi Yanapäwi",
+        "mensaje": "Mesa miembru ukhamaraki katuqañamawa yanapäwi",
+        "monto": "S/ 120.00 qullqinaxa",
+        "detalle": "irnaqawimatampi. Akax katuqasipuniniwa ajlliri lurawinmpi qhipana."
+      },
+      "capacitacion": {
+        "titulo": "Yatiqäwi Mesa Miembrunakaru",
+        "descripcion": "ONPExa churiwa jani qullqimpi yatiqäwi taqi mesa miembrunakaru",
+        "presencial": {
+          "titulo": "Yatiqäwi Akana",
+          "descripcion": "Sarma yatiqäwi urunakaru distritoykina. Kanipxaniwa marzo 2026na.",
+          "item1": "Nayrïri uru: 29 marzo",
+          "item2": "Payïri uru: 5 abril",
+          "item3": "Jaya pacha: 2-3 huraxa"
+        },
+        "virtual": {
+          "titulo": "Yatiqäwi Virtual",
+          "descripcion": "Mantañani cursonakaru internetampi utamatamanta.",
+          "item1": "Plataforma virtual ONPE",
+          "item2": "Uñjaña yatichäwinaka",
+          "item3": "Material apaqañataki",
+          "item4": "Simuladores sarañani"
+        },
+        "app": {
+          "titulo": "App Móvil",
+          "descripcion": "Apaqma ONPE nisqa app mesa miembrunakaru.",
+          "item1": "Yatichäwi sapa luraña",
+          "item2": "Jach'a yatiyanakaxa",
+          "item3": "Uñjma ajlliri utama",
+          "item4": "Material yanapäwi jani internetampi"
+        },
+        "recursos": {
+          "titulo": "Materialnaka Utji",
+          "manual": "Manual Mesa Miembrumpa",
+          "manualDesc": "Phuqhat yatichäwi PDF nisqana - Ñit'ma apaqañataki",
+          "videos": "Uñjaña Yatichäwi",
+          "videosDesc": "Video yatichäwi mesa miembrunakaru",
+          "preguntas": "Jiskt'awinaka Sapa Kuti",
+          "preguntasDesc": "Kutichäwinaka jiskt'awinakaru - Ñit'ma apaqañataki"
+        }
+      },
+      "cta": {
+        "titulo": "¿Mesa miembrupcha ajllitätama ukhaxa?",
+        "descripcion": "Uñjma churasma local ajlliri kawkirus sarañama",
+        "boton": "Uñjaña Mesa Electoralja"
+      }
+    },
+    "tutorial": {
+      "titulo": "Yatichäwi: Kunjamsa Plataforma Llamk'achañaxa",
+      "descripcion": "Yatiqa sarañataki taqi rurawinakampi electoral plataformana jani ch'ama ukhamaraki jank'aki",
+      "tituloVideo": "Phuqhat Yatichäwi: Ajlliri Perú 2026",
+      "descripcionVideo": "Video yatichäwi sapa luraña plataformaxa llamk'achañataki ukhamaraki taqi yatiqañataki proceso electoralmanta",
+      "errorVideo": "Video janiwa utjakiti. Ama ukhama kasina, uñjma mayacht'awimaxa.",
+      "seccion1": {
+        "titulo": "Jach'a Sarañani",
+        "descripcion": "Yatiqa taqi secciones plataformamanta",
+        "paso1": "Thaqhma menu patana sapa secciónaru puriñampataki",
+        "paso2": "Llamk'achma thaqhiri partidunakamanta jank'aki jikxatañataki",
+        "paso3": "Mayjt'ma aruxa Español Quechua Aimara kunjamsa munasmana"
+      },
+      "seccion2": {
+        "titulo": "Jiskt'aña Ajllitanaka",
+        "descripcion": "Thaqhma ajllitanakamanta partidunakamantasa",
+        "paso1": "Sarma Partidu Pulitikuxa secciónaru",
+        "paso2": "Ñit'ma kuna partidunsa detalles uñjañataki",
+        "paso3": "Uñjma kamachi yuyaninakampi ukhamaraki yuyarinakampi"
+      },
+      "seccion3": {
+        "titulo": "Mesa Miembrunaka",
+        "descripcion": "Ukhamaxa churasitätama ukhasti, akaniwa yatiyanima",
+        "paso1": "Uñjma pacha lurawinakampi uruna",
+        "paso2": "Ulljma yatichäwi sapa luraña",
+        "paso3": "Apaqma manuala ukhamaraki yatiqäwi yanapäwinaka"
+      },
+      "seccion4": {
+        "titulo": "Jiskt'awinaka RENIEC",
+        "descripcion": "Uñjma yatiyanima electoral",
+        "paso1": "Mantayma jakhunima DNI nisqamanta (8 jakhu)",
+        "paso2": "Uñjma local mesamampisa ajllirinimampi",
+        "paso3": "Uñjma datunakama suma kasipxi"
+      },
+      "cedula": {
+        "titulo": "Ajlliri Qillqatampi",
+        "descripcion": "Taqpach Ajlliri 2026na, maya ajlliri qillqataniwa phistuqa columnanakampi, sapa maynixa maya ajlliri uñacht'ayi: apukaki formulanaka, senadoranaka ayllu nivelmanta, senadoranaka suyu nivelmanta, diputadunaka, parlamentariyu andinunakasa.",
+        "subtitulo": "Uñjma video ajlliri qillqatampi yatiqañataki"
+      },
+      "faq": {
+        "titulo": "Jiskt'awinaka Sapa Kuti",
+        "pregunta1": "¿Kunjamsa thaqhana maya partiduxa específicota?",
+        "respuesta1": "Llamk'achma thaqhiri Partidu Pulitikuxa secciónna. Thaqhawaqma phuqhat sutipampi jan ukax siglasninampikiwa partidumampi.",
+        "pregunta2": "¿Yatiqttha aruxa mayjt'añaxa?",
+        "respuesta2": "Jisa, llamk'achma ajlliri aruxa patana mayjt'añataki Español Quechua Aimara nisqanakana.",
+        "pregunta3": "¿Kunsa lurtana ukhamaxa mesa miembrupcha churasitätama ukhaxa?",
+        "respuesta3": "Sarma 'Mesa Miembrunaka' secciónaru kawkhitixa jikxatañama taqi yatiyawi, pacha, yanapäwi munasma ukanakatsa.",
+        "pregunta4": "¿Kunjamsa jiskt'ana local ajllirinija?",
+        "respuesta4": "'Jiskt'aña RENIEC' secciónna mantayma DNIma uñjañamataki local mesamasa churasma."
+      }
+    },
+    "footer": {
+      "oficinaCentral": "Jach'a Utapa",
+      "direccion": "Jr. Washington 1894, Lima - Perú",
+      "horario": "Pacha: Lunes - Viernes 8:30am - 5:30pm",
+      "contacto": "Aruskipawi",
+      "telefono": "Central: (01) 417-0630",
+      "whatsapp": "WhatsApp: 955 668 683",
+      "siguenos": "Arkiristu",
+      "portal": "Portal Electoral ONPE",
+      "derechos": "Taqi derechunaxa imantatawa",
+      "datosJNE": "Aka yatiyawinakax JNE ONPEmpi churatawa",
+      "enlacesRapidos": "Jank'aki Mayacht'awinaka",
+      "sobreNosotros": "Nanampa",
+      "contactoLink": "Aruskipawi",
+      "terminos": "Apnaqawi Kamachinaka",
+      "privacidad": "Imata Kamachi",
+      "fuentesOficiales": "Oficial Pukyunaka",
+      "jne": "Ajlliri Ayllu Juzgadonxa",
+      "onpe": "Ajlliri Lurawinakampi Ayllu Utapa",
+      "hechoEnPeru": "Perúna Lurata",
+      "descripcion": "Oficial ajlliri yatiyawi portal. Ajllitanakaru yatiqa suma ajlliriñataki."
+    }
+  }
+}

@@ -1,0 +1,435 @@
+.tutorial-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 120px);
+}
+
+.tutorial-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tutorial-titulo {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.tutorial-descripcion {
+  font-size: 1.2rem;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.tutorial-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.video-wrapper {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #000;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+
+.video-error svg {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.video-error p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.video-info {
+  padding: 2rem;
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  color: white;
+}
+
+.video-info h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.video-info p {
+  font-size: 1rem;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.ayuda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.ayuda-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 2px solid #f0f0f0;
+}
+
+.ayuda-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  border-color: #2c2c2c;
+}
+
+.ayuda-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.ayuda-card h3 {
+  font-size: 1.4rem;
+  color: #2c2c2c;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.ayuda-card p {
+  color: #666;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.ayuda-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ayuda-lista li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: #555;
+  line-height: 1.5;
+}
+
+.ayuda-lista li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #2c2c2c;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.faq-section {
+  padding: 3rem;
+  margin-top: 2rem;
+}
+
+.faq-titulo {
+  font-size: 2rem;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.faq-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #2c2c2c;
+  transition: all 0.3s ease;
+  position: relative;
+  border: 2px solid #e0e0e0;
+  border-top-left-radius: 20px;
+  overflow: hidden;
+}
+
+.faq-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.faq-item h4 {
+  color: #2c2c2c;
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.faq-item p {
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cedula-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 3rem;
+  border-radius: 16px;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.cedula-titulo {
+  font-size: 2.5rem;
+  color: #003d7a;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.cedula-descripcion {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.8;
+}
+
+.cedula-subtitulo {
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.cedula-video-wrapper {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cedula-video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #000;
+}
+
+.cedula-video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .tutorial-container {
+    padding: 1rem;
+  }
+
+  .tutorial-titulo {
+    font-size: 1.8rem;
+  }
+
+  .tutorial-descripcion {
+    font-size: 1rem;
+  }
+
+  .ayuda-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-section {
+    padding: 2rem 1.5rem;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cedula-section {
+    padding: 2rem 1.5rem;
+  }
+
+  .cedula-titulo {
+    font-size: 1.8rem;
+  }
+
+  .cedula-descripcion {
+    font-size: 1rem;
+  }
+
+  .video-info {
+    padding: 1.5rem;
+  }
+
+  .video-info h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tutorial-titulo {
+    font-size: 1.5rem;
+  }
+
+  .ayuda-card {
+    padding: 1.5rem;
+  }
+
+  .ayuda-icon {
+    font-size: 2.5rem;
+  }
+
+  .faq-titulo {
+    font-size: 1.6rem;
+  }
+
+  .cedula-titulo {
+    font-size: 1.6rem;
+  }
+
+  .cedula-descripcion {
+    font-size: 0.95rem;
+  }
+}
+
+[data-theme="dark"] .tutorial-container {
+  background: #18191a;
+}
+
+[data-theme="dark"] .tutorial-titulo {
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .tutorial-descripcion {
+  color: #b0b3b8;
+}
+
+[data-theme="dark"] .video-wrapper {
+  background: #242526;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .video-info {
+  background: linear-gradient(135deg, #242526 0%, #18191a 100%);
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .video-info h2 {
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .video-info p {
+  color: #b0b3b8;
+}
+
+[data-theme="dark"] .ayuda-card {
+  background: #242526;
+  border-color: #3a3b3c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .ayuda-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  border-color: #5ba3d8;
+}
+
+[data-theme="dark"] .ayuda-card h3 {
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .ayuda-card p {
+  color: #b0b3b8;
+}
+
+[data-theme="dark"] .ayuda-lista li {
+  color: #b0b3b8;
+}
+
+[data-theme="dark"] .ayuda-lista li::before {
+  color: #5ba3d8;
+}
+
+[data-theme="dark"] .faq-section {
+  background: #18191a;
+}
+
+[data-theme="dark"] .faq-titulo {
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .faq-item {
+  background: #242526;
+  border-color: #3a3b3c;
+  border-left-color: #5ba3d8;
+}
+
+[data-theme="dark"] .faq-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .faq-item h4 {
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .faq-item p {
+  color: #b0b3b8;
+}
+
+[data-theme="dark"] .cedula-section {
+  background: linear-gradient(135deg, #242526 0%, #18191a 100%);
+}
+
+[data-theme="dark"] .cedula-titulo {
+  color: #5ba3d8;
+}
+
+[data-theme="dark"] .cedula-descripcion {
+  color: #b0b3b8;
+}
+
+[data-theme="dark"] .cedula-subtitulo {
+  color: #e4e6eb;
+}
+
+[data-theme="dark"] .cedula-video-wrapper {
+  background: #242526;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
