@@ -216,7 +216,62 @@ multipart/form-data
 
 ---
 
-### 5. Subir y analizar CV (archivo)
+### 5. Entrevista de voz en tiempo real (WebSocket)
+
+```
+WebSocket: ws://<HOST>/live
+```
+
+Conexión en tiempo real para conducir una entrevista hablada sin pasos manuales de "enviar". El cliente envía fragmentos de audio al servidor; el backend los agrupa (ventana ~1.2s), llama internamente a `POST /api-ai/audio/transcribe` para obtener la transcripción y luego solicita al modelo la siguiente pregunta vía `POST /api-ai/query`. El servidor reenvía transcripciones y preguntas al cliente por WebSocket.
+
+Query params (opcional):
+- `role`: string — nombre del rol o contexto (ej: `Entrevistador`).
+- `conversationId`: string — id para mantener contexto entre mensajes.
+
+Mensajes desde el cliente:
+- `meta` (JSON): { "type": "meta", "mimeType": "audio/webm" } — configura metadata opcional.
+- audio chunks: enviar como mensajes binarios (raw bytes) o como strings base64 con el contenido del audio.
+
+Mensajes enviados por el servidor (JSON):
+- `{ "type": "transcript", "text": "..." }` — transcripción parcial/final del fragmento.
+- `{ "type": "question", "text": "..." }` — pregunta generada por la IA para que el estudiante responda.
+- `{ "type": "error", "message": "..." }` — errores (transcripción/AI).
+
+Comportamiento y recomendaciones:
+- El servidor agrupa y procesa fragmentos en ventanas cortas (~1.2s) para balancear latencia y calidad. Esto introduce una latencia típica de 1–2s por fragmento.
+- La transcripción se realiza usando el endpoint `POST /api-ai/audio/transcribe` con `multipart/form-data` (campo `audio`).
+- `conversationId` se usa para mantener historial de conversación e inyectarlo en prompts cuando corresponda.
+- Requiere `GEMINI_API_KEY` y configuración del proveedor para que la generación y transcripción funcionen.
+
+Ejemplo mínimo (browser):
+
+```javascript
+// conectar
+const ws = new WebSocket('ws://localhost:3000/live?conversationId=test1')
+ws.addEventListener('message', e => {
+  const msg = JSON.parse(e.data)
+  if (msg.type === 'transcript') console.log('transcript', msg.text)
+  if (msg.type === 'question') console.log('question', msg.text)
+})
+
+ws.addEventListener('open', () => {
+  // opcional: indicar tipo de audio
+  ws.send(JSON.stringify({ type: 'meta', mimeType: 'audio/webm' }))
+
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+    const mr = new MediaRecorder(stream, { mimeType: 'audio/webm' })
+    mr.ondataavailable = ev => {
+      if (ev.data && ev.data.size) {
+        ev.data.arrayBuffer().then(buf => ws.send(buf))
+      }
+    }
+    mr.start(250) // enviar fragmentos cada 250ms
+  })
+})
+```
+
+
+### 6. Subir y analizar CV (archivo)
 
 ```
 POST /api-ai/cv/upload

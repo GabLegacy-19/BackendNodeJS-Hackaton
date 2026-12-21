@@ -239,7 +239,55 @@ function ProfileSection({ profile }: { profile: ExtractedProfile }) {
 
 ---
 
-### 🟡 Tarea 4: Integrar upload de archivo en UI
+### 🟢 Tarea 4: Integrar entrevista de voz en vivo (WebSocket `/live`)
+
+Implementar un componente/interfaz que permita realizar una entrevista en vivo mediante WebSocket. Flujo sugerido:
+
+1. El usuario abre la sesión de entrevista y pulsa `Iniciar`.
+2. El frontend crea un `WebSocket` a `ws://<HOST>/live?conversationId=<uuid>` y envía un mensaje `meta` opcional con `mimeType`.
+3. Inicia `MediaRecorder` para capturar audio y envía fragmentos (raw bytes) al servidor continuamente.
+4. El servidor responde con mensajes `{ type: 'transcript', text }` y `{ type: 'question', text }` que el UI debe mostrar en tiempo real.
+5. Mantener un `conversationId` para persistir el contexto y pasar al backend cuando sea necesario.
+
+Comportamiento UI recomendado:
+- Mostrar la transcripción en tiempo real con opción de editar/corregir.
+- Presentar la pregunta de la IA como texto y, opcionalmente, mediante TTS en el cliente.
+- Controles: `Iniciar`, `Pausar`, `Finalizar entrevista`.
+- Guardar el `conversationId` asociado y permitir descarga del transcript.
+
+Ejemplo mínimo (browser):
+
+```javascript
+const ws = new WebSocket('ws://localhost:3000/live?conversationId=test1')
+ws.onmessage = e => {
+  const msg = JSON.parse(e.data)
+  if (msg.type === 'transcript') showTranscript(msg.text)
+  if (msg.type === 'question') showQuestion(msg.text)
+}
+
+ws.onopen = async () => {
+  ws.send(JSON.stringify({ type: 'meta', mimeType: 'audio/webm' }))
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+  const mr = new MediaRecorder(stream, { mimeType: 'audio/webm' })
+  mr.ondataavailable = ev => {
+    if (ev.data && ev.data.size) ev.data.arrayBuffer().then(buf => ws.send(buf))
+  }
+  mr.start(250)
+}
+```
+
+Mapping al backend:
+- `ws://<HOST>/live` → socket en tiempo real (transcription + next question)
+- `POST /api-ai/audio/transcribe` → usado internamente por el servidor (no necesario desde frontend)
+- `POST /api-ai/query` → usado internamente por el servidor para generar preguntas
+
+Consideraciones:
+- Manejar permisos de micrófono y errores de reconexión.
+- Validar soporte de `MediaRecorder` y formatos por navegador.
+
+---
+
+### 🟡 Tarea 5: Integrar upload de archivo en UI
 
 Actualmente el frontend documenta que el upload de PDF/DOCX por `FormData`
 "aún no está implementado en la UI". Si se quiere soportar:
