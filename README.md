@@ -77,3 +77,7 @@ La autenticación de usuarios, autorización, persistencia, monitoreo, límites 
 ## Uso responsable
 
 Utiliza el servicio únicamente con autorización y para fines legítimos. No consultes, compartas ni conserves datos personales de terceros sin base legal y consentimiento cuando corresponda.
+
+Este proyecto está bajo la Licencia MIT - mira el archivo [LICENSE](LICENSE) para más detalles.
+
+Atentamente, equipo Idea.exe
