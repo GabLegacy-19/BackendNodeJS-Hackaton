@@ -74,7 +74,7 @@ Este proyecto cubre la integración backend con un servicio externo de consulta 
 
 La autenticación de usuarios, autorización, persistencia, monitoreo, límites de solicitudes y pruebas automatizadas solo están cubiertos si aparecen implementados en el código. Antes de usarlo en producción, verifica esos aspectos, documenta las rutas reales y añade pruebas y controles acordes al uso previsto.
 
-## Uso responsable
+## Licencia
 
 Utiliza el servicio únicamente con autorización y para fines legítimos. No consultes, compartas ni conserves datos personales de terceros sin base legal y consentimiento cuando corresponda.
 
